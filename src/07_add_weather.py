@@ -66,62 +66,182 @@ def download_one_location(name, latitude, longitude):
     return frame[WEATHER_VARS]
 
 
+
 def main():
-    if not BASE_FEATURES.exists():
-        raise FileNotFoundError(
-            f'Khong tim thay {BASE_FEATURES}. Hay chay src/00_create_features.py truoc.'
-        )
 
-    # Tải từng điểm, sau đó lấy trung bình theo từng giờ.
-    location_frames = []
-    for name, (lat, lon) in LOCATIONS.items():
-        location_frames.append(download_one_location(name, lat, lon))
-        time.sleep(1)  # tránh gửi yêu cầu liên tục
+    import numpy as np
 
-    weather = pd.concat(location_frames, axis=1, keys=LOCATIONS.keys())
-    # Trung bình các điểm cho mỗi biến thời tiết.
-    weather_mean = pd.DataFrame(index=weather.index)
-    for variable in WEATHER_VARS:
-        weather_mean[variable] = weather.xs(variable, axis=1, level=1).mean(axis=1)
+    TEST_START = pd.Timestamp(
+        "2015-04-10 20:00:00"
+    )
 
-    weather_mean.index.name = 'Datetime'
-    # Bổ sung mốc giờ liên tục. Một số ngày chuyển giờ mùa hè (DST) có thể
-    # thiếu một giờ theo giờ địa phương; chỉ nội suy các khoảng trống đơn lẻ
-    # nằm giữa hai quan sát, không ngoại suy đầu/cuối chuỗi.
-    continuous_index = pd.date_range(START_DATE, END_DATE + ' 23:00:00', freq='h')
-    weather_mean = weather_mean.reindex(continuous_index)
-    weather_mean = weather_mean.interpolate(method='time', limit=1, limit_area='inside')
-    WEATHER_RAW_OUT.parent.mkdir(parents=True, exist_ok=True)
-    weather_mean.to_csv(WEATHER_RAW_OUT)
-    print(f'Da luu du lieu thoi tiet: {WEATHER_RAW_OUT}')
+    METADATA = (
+        ROOT / "data/processed/imputation_metadata.csv"
+    )
 
-    # Đọc bộ đặc trưng hiện tại, giữ nguyên dataset gốc.
-    base = pd.read_csv(BASE_FEATURES, index_col=0, parse_dates=True)
-    base.index.name = 'Datetime'
-    weather_mean = weather_mean.reindex(base.index)
+    AUDITED_WEATHER = (
+        ROOT / "data/raw/weather_audit"
+        / "TN02_WEATHER_R01"
+        / "weather_mean_before_imputation.csv"
+    )
 
-    missing = weather_mean.isna().sum()
-    print('\nSo gia tri thoi tiet thieu sau khi can dong bo:')
-    print(missing.to_string())
-    if weather_mean.isna().any().any():
-        raise ValueError(
-            'Con gia tri thoi tiet thieu sau khi ghep. Khong tu dong noi suy; '
-            'hay kiem tra mui gio/khoang thoi gian truoc khi tiep tuc.'
-        )
+    print("=" * 65)
+    print("CREATE OFFICIAL WEATHER FEATURES")
+    print("=" * 65)
 
-    # Dự báo MW tại giờ t: chỉ dùng thời tiết đã quan sát đến giờ t-1.
-    weather_lagged = weather_mean.shift(1)
-    weather_lagged.columns = [f'{c}_lag1' for c in weather_lagged.columns]
-    expanded = base.join(weather_lagged, how='inner').dropna()
+    base = pd.read_csv(
+        BASE_FEATURES,
+        index_col=0,
+        parse_dates=True
+    )
+
+    weather = pd.read_csv(
+        WEATHER_RAW_OUT,
+        index_col=0,
+        parse_dates=True
+    )[WEATHER_VARS]
+
+    metadata = pd.read_csv(
+        METADATA,
+        index_col=0,
+        parse_dates=True
+    )
+
+    # Validate the weather data against the audit.
+    audited = pd.read_csv(
+        AUDITED_WEATHER,
+        index_col=0,
+        parse_dates=True
+    )[WEATHER_VARS]
+
+    assert weather.index.equals(audited.index)
+
+    assert np.allclose(
+        weather.to_numpy(dtype=float),
+        audited.to_numpy(dtype=float),
+        rtol=1e-10,
+        atol=1e-7
+    )
+
+    assert weather.index.is_monotonic_increasing
+
+    assert not weather.index.has_duplicates
+
+    assert not weather.isna().any().any()
+
+    # Preserve the original aligned Base/Weather
+    # sample range for comparison.
+    target_index = base.index[1:]
+
+    # Conservative weather lag:
+    # retrieve weather at timestamp t-2
+    # on the fixed UTC-5 weather clock.
+    source_index = (
+        target_index - pd.Timedelta(hours=2)
+    )
+
+    lagged = weather.reindex(
+        source_index
+    ).copy()
+
+    assert not lagged.isna().any().any()
+
+    lagged.index = target_index
+
+    lagged.columns = [
+        f"{c}_lag2"
+        for c in WEATHER_VARS
+    ]
+
+    expanded = base.loc[
+        target_index
+    ].join(lagged)
+
+    expanded.index.name = "Datetime"
+
+    assert expanded.shape == (145223, 23)
+
+    assert not expanded.isna().any().any()
+
+    assert not expanded.index.has_duplicates
+
+    assert np.isfinite(
+        expanded.to_numpy(dtype=float)
+    ).all()
+
+    assert np.allclose(
+        expanded[base.columns].to_numpy(dtype=float),
+        base.loc[target_index].to_numpy(dtype=float),
+        rtol=0,
+        atol=1e-8
+    )
+
+    # Keep metadata separate from model inputs.
+    meta = metadata.reindex(expanded.index)
+
+    assert not meta.isna().any().any()
+
+    train = expanded.index < TEST_START
+
+    test = expanded.index >= TEST_START
+
+    assert int(train.sum()) == 116178
+
+    assert int(test.sum()) == 29045
+
+    assert int(
+        meta.loc[train, "eligible_target"].sum()
+    ) == 116150
+
+    assert int(
+        meta.loc[test, "eligible_target"].sum()
+    ) == 29039
+
+    # Save weather timestamp provenance.
+    provenance = pd.DataFrame(
+        {
+            "weather_source_est": source_index,
+            "weather_source_utc": (
+                source_index + pd.Timedelta(hours=5)
+            ),
+            "weather_lag_hours": 2
+        },
+        index=target_index
+    )
+
+    provenance.index.name = "Datetime"
+
+    provenance.to_csv(
+        ROOT / "data/processed/weather_metadata.csv"
+    )
 
     expanded.to_csv(WEATHER_FEATURE_OUT)
-    print('\nHOAN THANH!')
-    print('Dataset goc:', base.shape)
-    print('Dataset mo rong:', expanded.shape)
-    print('Cac cot thoi tiet:', list(weather_lagged.columns))
-    print('File moi:', WEATHER_FEATURE_OUT)
-    print('\nLuu y: cac cot thoi tiet da shift 1 gio de tranh dung thoi tiet tuong lai.')
+
+    print("\n===== DATASET SUMMARY =====")
+
+    print("Total rows:", len(expanded))
+    print("Columns:", len(expanded.columns))
+    print("Features:", len(expanded.columns) - 1)
+
+    print("Train rows:", int(train.sum()))
+    print("Test rows:", int(test.sum()))
+
+    print("Eligible Train targets: 116150")
+    print("Eligible Test targets: 29039")
+
+    print("\n===== WEATHER FEATURES =====")
+
+    print(list(lagged.columns))
+
+    print("\n===== FILE SAVED =====")
+
+    print(WEATHER_FEATURE_OUT)
+
+    print("\nSTATUS: PASS")
+    print("No weather API download required.")
+    print("Weather lag: 2 hours on fixed UTC-5 clock.")
+    print("PJME timezone convention remains a limitation.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

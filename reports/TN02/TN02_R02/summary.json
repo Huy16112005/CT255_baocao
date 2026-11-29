@@ -1,0 +1,21 @@
+{
+    "run_id": "TN02_R02",
+    "status": "PASS_DATA_CHECKS",
+    "passed_checks": 33,
+    "failed_checks": 0,
+    "excluded_train_targets": 28,
+    "excluded_test_targets": 6,
+    "eligible_test_targets": 29039,
+    "DL10_status": "REVIEW_LIMITATION",
+    "model_pipeline_status": "PENDING_UPDATE",
+    "weather_lag_hours": 2,
+    "runtime_seconds": 1.1503421670058742,
+    "limitations": [
+        "PJME timezone convention not fully established.",
+        "Duplicate hour ordering unresolved.",
+        "Lag2 checked under assumed fixed offsets.",
+        "ERA5 retrospective availability not verified.",
+        "Target mask not yet applied in model scripts.",
+        "No model retraining performed."
+    ]
+}

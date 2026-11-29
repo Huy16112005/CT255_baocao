@@ -1,0 +1,39 @@
+check_id,check_name,status,detail
+DQ01,Base shape,PASS,
+DQ02,Weather shape,PASS,
+DQ_Base_TIME,Base continuous hourly index,PASS,
+DQ_Base_VALUES,Base finite values,PASS,
+DQ_Weather_TIME,Weather continuous hourly index,PASS,
+DQ_Weather_VALUES,Weather finite values,PASS,
+DL01,Chronological Train/Test split,PASS,
+ALIGN01,Aligned Base and Weather timestamps,PASS,
+ALIGN02,Common feature values identical,PASS,
+LOAD01,Original duplicate timestamps,PASS,
+DL04_A,Forward Fill reconstruction,PASS,
+DL04_B,No future load imputation source,PASS,
+DL02_1,lag_1 values and source time,PASS,
+DL02_24,lag_24 values and source time,PASS,
+DL02_168,lag_168 values and source time,PASS,
+DL03_mean_24,rolling_mean_24 uses past observations,PASS,
+DL03_std_24,rolling_std_24 uses past observations,PASS,
+DL03_mean_168,rolling_mean_168 uses past observations,PASS,
+DL03_std_168,rolling_std_168 uses past observations,PASS,
+MASK01,Metadata aligned with Base,PASS,
+MASK02,Imputed target flags,PASS,
+MASK03,Duplicate target flags,PASS,
+MASK04,Target eligibility,PASS,
+MASK05,Load source timestamps,PASS,
+MASK06,Expected eligible target counts,PASS,
+DL05_A,Weather reproduction without interpolation,PASS,
+DL05_B,Weather provenance aligned,PASS,
+DL05_temperature_2m,temperature_2m_lag2,PASS,
+DL05_relative_humidity_2m,relative_humidity_2m_lag2,PASS,
+DL05_wind_speed_10m,wind_speed_10m_lag2,PASS,
+DL05_precipitation,precipitation_lag2,PASS,
+DL10_OFFSET_-5,Weather cutoff under UTC-5,PASS,Future source rows: 0
+DL10_OFFSET_-4,Weather cutoff under UTC-4,PASS,Future source rows: 0
+DL10_LIMITATION,Exact PJME timezone and DST convention,REVIEW,Conservative lag2 policy verified under assumed offsets. Physical time mapping and duplicate hour ordering remain unresolved.
+DL06,Scaling,PENDING_MODEL_UPDATE,Previous code inspected. Official target mask must be applied and verified in updated model scripts.
+DL07,LSTM windows,PENDING_MODEL_UPDATE,Previous code inspected. Official target mask must be applied and verified in updated model scripts.
+DL08,SARIMA one-step forecasting,PENDING_MODEL_UPDATE,Previous code inspected. Official target mask must be applied and verified in updated model scripts.
+DL09,Hyperparameter selection,PENDING_MODEL_UPDATE,Previous code inspected. Official target mask must be applied and verified in updated model scripts.

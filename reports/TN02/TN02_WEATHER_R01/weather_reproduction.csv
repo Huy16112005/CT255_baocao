@@ -1,0 +1,5 @@
+variable,total_rows,mismatch_rows,max_absolute_difference
+temperature_2m,145416,0,7.105427357601002e-15
+relative_humidity_2m,145416,0,0.0
+wind_speed_10m,145416,0,7.105427357601002e-15
+precipitation,145416,0,4.440892098500626e-16

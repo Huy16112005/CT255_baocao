@@ -34,3 +34,5 @@ reports/**/predictions_*.csv
 reports/**/pred_*_seed_*.csv
 
 # GitHub giới hạn file riêng lẻ 100 MB
+
+backup_before_fix_*/

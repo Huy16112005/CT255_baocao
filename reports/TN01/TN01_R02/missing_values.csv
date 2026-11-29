@@ -1,0 +1,52 @@
+dataset,column,missing_count,missing_percent
+Raw Load,Datetime,0,0.0
+Raw Load,PJME_MW,0,0.0
+Raw Weather,Unnamed: 0,0,0.0
+Raw Weather,temperature_2m,0,0.0
+Raw Weather,relative_humidity_2m,0,0.0
+Raw Weather,wind_speed_10m,0,0.0
+Raw Weather,precipitation,0,0.0
+Base,Datetime,0,0.0
+Base,MW,0,0.0
+Base,hour,0,0.0
+Base,dayofweek,0,0.0
+Base,month,0,0.0
+Base,is_weekend,0,0.0
+Base,lag_1,0,0.0
+Base,lag_24,0,0.0
+Base,lag_168,0,0.0
+Base,rolling_mean_24,0,0.0
+Base,rolling_mean_168,0,0.0
+Base,hour_sin,0,0.0
+Base,hour_cos,0,0.0
+Base,month_sin,0,0.0
+Base,month_cos,0,0.0
+Base,dow_sin,0,0.0
+Base,dow_cos,0,0.0
+Base,rolling_std_24,0,0.0
+Base,rolling_std_168,0,0.0
+Base,is_holiday,0,0.0
+Weather,Datetime,0,0.0
+Weather,MW,0,0.0
+Weather,hour,0,0.0
+Weather,dayofweek,0,0.0
+Weather,month,0,0.0
+Weather,is_weekend,0,0.0
+Weather,lag_1,0,0.0
+Weather,lag_24,0,0.0
+Weather,lag_168,0,0.0
+Weather,rolling_mean_24,0,0.0
+Weather,rolling_mean_168,0,0.0
+Weather,hour_sin,0,0.0
+Weather,hour_cos,0,0.0
+Weather,month_sin,0,0.0
+Weather,month_cos,0,0.0
+Weather,dow_sin,0,0.0
+Weather,dow_cos,0,0.0
+Weather,rolling_std_24,0,0.0
+Weather,rolling_std_168,0,0.0
+Weather,is_holiday,0,0.0
+Weather,temperature_2m_lag2,0,0.0
+Weather,relative_humidity_2m_lag2,0,0.0
+Weather,wind_speed_10m_lag2,0,0.0
+Weather,precipitation_lag2,0,0.0

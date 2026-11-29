@@ -1,0 +1,34 @@
+{
+    "run_id": "TN02_WEATHER_R01",
+    "DL05_status": "PASS_RECONSTRUCTED_INTERPOLATION",
+    "DL10_status": "REVIEW",
+    "weather_reproduction_pass": true,
+    "weather_rows": 145416,
+    "missing_before_interpolation": {
+        "temperature_2m": 0,
+        "relative_humidity_2m": 0,
+        "wind_speed_10m": 0,
+        "precipitation": 0
+    },
+    "missing_after_interpolation": {
+        "temperature_2m": 0,
+        "relative_humidity_2m": 0,
+        "wind_speed_10m": 0,
+        "precipitation": 0
+    },
+    "raw_weather_mismatch_cells": 0,
+    "weather_feature_mismatch_cells": 0,
+    "potential_future_feature_cells": 0,
+    "potential_future_prediction_rows": 0,
+    "runtime_seconds": 4.368126249988563,
+    "limitations": [
+        "Weather was downloaded again from ERA5.",
+        "Original pre-interpolation download is unavailable.",
+        "Matching reconstructed values does not prove historical provenance.",
+        "Per-location duplicate handling follows the original downloader.",
+        "PJME timezone convention is not independently established.",
+        "ERA5 retrospective data availability is not an operational weather forecast.",
+        "No original data modified.",
+        "No models retrained."
+    ]
+}
