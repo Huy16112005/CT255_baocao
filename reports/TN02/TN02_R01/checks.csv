@@ -1,0 +1,11 @@
+check_id,check_name,status,evidence
+DL01,Chronological train/test split,PASS,"Base train=116179, Weather train=116178, Test=29045"
+DL02,Lag feature reconstruction,PASS,Total mismatched lag values=0; interpolation provenance checked separately
+DL03,Rolling feature reconstruction,PASS,Total mismatched rolling values=0; shift(1) verified
+DL04,Two-sided load interpolation,FAIL,Interpolated hours=30; direct future input rows=30; reconstruction mismatch=0
+DL05,Weather interpolation and lag,REVIEW,Weather lag mismatch=0. Saved raw weather is already interpolated. Original per-location observations unavailable.
+DL06,StandardScaler scope,PASS_STATIC,Scripts 20 and 23 fit scalers on Train; Validation/Test use transform only. Other tuning/default scripts require full review.
+DL07,LSTM window alignment,PASS_STATIC,Scripts 20 and 23 exclude MW from features; windows end at target timestamp; lookback=24; preceding context=23 rows. Interpolated inputs assessed in DL04.
+DL08,One-step forecasting protocol,PASS_STATIC,"SARIMA script 18 uses fixed fitted parameters, apply(refit=False), dynamic=False. Past observed load is allowed in one-step evaluation; interpolated values remain a concern."
+DL09,Hyperparameter selection,REVIEW,"_tuning_shared.py separates Train/Validation/Test. Need verify full objective functions of scripts 10, 11 and 12."
+DL10,Timezone and DST,REVIEW,"Raw load has naive timestamps. Weather API requests America/New_York. Exact load timestamp convention unverified. DST dates are candidates, not confirmed causes."

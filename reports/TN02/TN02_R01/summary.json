@@ -1,0 +1,377 @@
+{
+    "experiment": "TN02",
+    "run_id": "TN02_R01",
+    "test_start": "2015-04-10 20:00:00",
+    "checks": [
+        {
+            "check_id": "DL01",
+            "check_name": "Chronological train/test split",
+            "status": "PASS",
+            "evidence": "Base train=116179, Weather train=116178, Test=29045"
+        },
+        {
+            "check_id": "DL02",
+            "check_name": "Lag feature reconstruction",
+            "status": "PASS",
+            "evidence": "Total mismatched lag values=0; interpolation provenance checked separately"
+        },
+        {
+            "check_id": "DL03",
+            "check_name": "Rolling feature reconstruction",
+            "status": "PASS",
+            "evidence": "Total mismatched rolling values=0; shift(1) verified"
+        },
+        {
+            "check_id": "DL04",
+            "check_name": "Two-sided load interpolation",
+            "status": "FAIL",
+            "evidence": "Interpolated hours=30; direct future input rows=30; reconstruction mismatch=0"
+        },
+        {
+            "check_id": "DL05",
+            "check_name": "Weather interpolation and lag",
+            "status": "REVIEW",
+            "evidence": "Weather lag mismatch=0. Saved raw weather is already interpolated. Original per-location observations unavailable."
+        },
+        {
+            "check_id": "DL06",
+            "check_name": "StandardScaler scope",
+            "status": "PASS_STATIC",
+            "evidence": "Scripts 20 and 23 fit scalers on Train; Validation/Test use transform only. Other tuning/default scripts require full review."
+        },
+        {
+            "check_id": "DL07",
+            "check_name": "LSTM window alignment",
+            "status": "PASS_STATIC",
+            "evidence": "Scripts 20 and 23 exclude MW from features; windows end at target timestamp; lookback=24; preceding context=23 rows. Interpolated inputs assessed in DL04."
+        },
+        {
+            "check_id": "DL08",
+            "check_name": "One-step forecasting protocol",
+            "status": "PASS_STATIC",
+            "evidence": "SARIMA script 18 uses fixed fitted parameters, apply(refit=False), dynamic=False. Past observed load is allowed in one-step evaluation; interpolated values remain a concern."
+        },
+        {
+            "check_id": "DL09",
+            "check_name": "Hyperparameter selection",
+            "status": "REVIEW",
+            "evidence": "_tuning_shared.py separates Train/Validation/Test. Need verify full objective functions of scripts 10, 11 and 12."
+        },
+        {
+            "check_id": "DL10",
+            "check_name": "Timezone and DST",
+            "status": "REVIEW",
+            "evidence": "Raw load has naive timestamps. Weather API requests America/New_York. Exact load timestamp convention unverified. DST dates are candidates, not confirmed causes."
+        }
+    ],
+    "impact_by_split": [
+        {
+            "impact_type": "imputed_dependency_lag_1",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "imputed_dependency_lag_1",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "future_dependency_lag_1",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "future_dependency_lag_1",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "imputed_dependency_lag_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "imputed_dependency_lag_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "future_dependency_lag_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 0,
+            "affected_percent": 0.0
+        },
+        {
+            "impact_type": "future_dependency_lag_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 0,
+            "affected_percent": 0.0
+        },
+        {
+            "impact_type": "imputed_dependency_lag_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "imputed_dependency_lag_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "future_dependency_lag_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 0,
+            "affected_percent": 0.0
+        },
+        {
+            "impact_type": "future_dependency_lag_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 0,
+            "affected_percent": 0.0
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_mean_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 648,
+            "affected_percent": 0.5577600082631112
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_mean_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 72,
+            "affected_percent": 0.24789120330521605
+        },
+        {
+            "impact_type": "future_dependency_rolling_mean_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "future_dependency_rolling_mean_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_std_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 648,
+            "affected_percent": 0.5577600082631112
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_std_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 72,
+            "affected_percent": 0.24789120330521605
+        },
+        {
+            "impact_type": "future_dependency_rolling_std_24",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "future_dependency_rolling_std_24",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_mean_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 4536,
+            "affected_percent": 3.9043200578417787
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_mean_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 504,
+            "affected_percent": 1.7352384231365123
+        },
+        {
+            "impact_type": "future_dependency_rolling_mean_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "future_dependency_rolling_mean_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_std_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 4536,
+            "affected_percent": 3.9043200578417787
+        },
+        {
+            "impact_type": "imputed_dependency_rolling_std_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 504,
+            "affected_percent": 1.7352384231365123
+        },
+        {
+            "impact_type": "future_dependency_rolling_std_168",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "future_dependency_rolling_std_168",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "interpolated_target",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "interpolated_target",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "any_imputed_load_feature",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 4536,
+            "affected_percent": 3.9043200578417787
+        },
+        {
+            "impact_type": "any_imputed_load_feature",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 504,
+            "affected_percent": 1.7352384231365123
+        },
+        {
+            "impact_type": "direct_future_load_feature",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "direct_future_load_feature",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "lstm_window_imputed_dependency",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 5157,
+            "affected_percent": 4.438840065760593
+        },
+        {
+            "impact_type": "lstm_window_imputed_dependency",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 573,
+            "affected_percent": 1.9728008263040109
+        },
+        {
+            "impact_type": "lstm_window_future_dependency",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 27,
+            "affected_percent": 0.023240000344296304
+        },
+        {
+            "impact_type": "lstm_window_future_dependency",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 3,
+            "affected_percent": 0.010328800137717335
+        },
+        {
+            "impact_type": "xgboost_target_or_future_input",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 54,
+            "affected_percent": 0.04648000068859261
+        },
+        {
+            "impact_type": "xgboost_target_or_future_input",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 6,
+            "affected_percent": 0.02065760027543467
+        },
+        {
+            "impact_type": "lstm_target_or_future_input",
+            "split": "Train",
+            "total_rows": 116179,
+            "affected_rows": 54,
+            "affected_percent": 0.04648000068859261
+        },
+        {
+            "impact_type": "lstm_target_or_future_input",
+            "split": "Test",
+            "total_rows": 29045,
+            "affected_rows": 6,
+            "affected_percent": 0.02065760027543467
+        }
+    ],
+    "interpolated_load_hours": 30,
+    "load_reconstruction_mismatch": 0,
+    "weather_lag_mismatch": 0,
+    "notes": [
+        "Source data unchanged.",
+        "Train includes validation in impact counts.",
+        "Forecast cutoff is t-1 hour.",
+        "Imputed dependency is not always future leakage.",
+        "Interpolated targets are not measured ground truth.",
+        "Weather interpolation provenance is unavailable.",
+        "SARIMA state propagation requires separate review.",
+        "PASS_STATIC denotes source-code review only.",
+        "No models retrained."
+    ]
+}

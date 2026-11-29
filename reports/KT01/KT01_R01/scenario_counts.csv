@@ -1,0 +1,5 @@
+scenario,original_rows,excluded_rows,remaining_rows,remaining_percent
+S0_Full,29045,0,29045,100.0
+S1_Observed_Target,29045,3,29042,99.98967119986229
+S2_No_Direct_Leakage,29045,6,29039,99.97934239972457
+S3_No_Imputed_Dependency,29045,576,28469,98.01687037355828

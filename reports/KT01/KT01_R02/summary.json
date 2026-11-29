@@ -1,0 +1,22 @@
+{
+    "experiment": "KT01",
+    "run_id": "KT01_R02",
+    "total_runs": 61,
+    "total_predictions": 1771745,
+    "test_rows_per_run": 29045,
+    "metric_checks": 183,
+    "failed_checks": 0,
+    "aggregate_failed_checks": 0,
+    "scenario_results": 244,
+    "runtime_seconds": 2.5656078339670785,
+    "status": "PASS",
+    "limitations": [
+        "Existing predictions only.",
+        "No model retraining.",
+        "Sensitivity analysis does not remove training leakage.",
+        "Weather interpolation provenance unresolved.",
+        "SARIMA state propagation not corrected.",
+        "Duplicate timestamp ambiguity not corrected.",
+        "Word and published summary tables require separate comparison."
+    ]
+}
