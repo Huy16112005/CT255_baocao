@@ -1,0 +1,245 @@
+{
+    "experiment": "TN01",
+    "run_id": "TN01_R01",
+    "test_start": "2015-04-10 20:00:00",
+    "datasets": [
+        {
+            "dataset": "Raw Load",
+            "file": "data/raw/PJME_hourly.csv",
+            "rows": 145366,
+            "columns_excluding_datetime": 1,
+            "start": "2002-01-01 01:00:00",
+            "end": "2018-08-03 00:00:00",
+            "invalid_timestamps": 0,
+            "duplicate_timestamps": 4,
+            "expected_hourly_timestamps": 145392,
+            "missing_hourly_timestamps": 30,
+            "off_grid_timestamps": 0,
+            "chronological_order": false,
+            "missing_cells": 0,
+            "rows_with_missing_values": 0,
+            "infinite_values": 0,
+            "nonpositive_load": 0,
+            "potential_iqr_outliers": 3455,
+            "train_rows": null,
+            "test_rows": null,
+            "train_end": null,
+            "test_start": null
+        },
+        {
+            "dataset": "Raw Weather",
+            "file": "data/raw/pjme_weather_hourly.csv",
+            "rows": 145416,
+            "columns_excluding_datetime": 4,
+            "start": "2002-01-01 00:00:00",
+            "end": "2018-08-03 23:00:00",
+            "invalid_timestamps": 0,
+            "duplicate_timestamps": 0,
+            "expected_hourly_timestamps": 145416,
+            "missing_hourly_timestamps": 0,
+            "off_grid_timestamps": 0,
+            "chronological_order": true,
+            "missing_cells": 0,
+            "rows_with_missing_values": 0,
+            "infinite_values": 0,
+            "nonpositive_load": null,
+            "potential_iqr_outliers": null,
+            "train_rows": null,
+            "test_rows": null,
+            "train_end": null,
+            "test_start": null
+        },
+        {
+            "dataset": "Base",
+            "file": "data/processed/pjme_features.csv",
+            "rows": 145224,
+            "columns_excluding_datetime": 19,
+            "start": "2002-01-08 01:00:00",
+            "end": "2018-08-03 00:00:00",
+            "invalid_timestamps": 0,
+            "duplicate_timestamps": 0,
+            "expected_hourly_timestamps": 145224,
+            "missing_hourly_timestamps": 0,
+            "off_grid_timestamps": 0,
+            "chronological_order": true,
+            "missing_cells": 0,
+            "rows_with_missing_values": 0,
+            "infinite_values": 0,
+            "nonpositive_load": 0,
+            "potential_iqr_outliers": 3456,
+            "train_rows": 116179,
+            "test_rows": 29045,
+            "train_end": "2015-04-10 19:00:00",
+            "test_start": "2015-04-10 20:00:00"
+        },
+        {
+            "dataset": "Weather",
+            "file": "data/processed/pjme_features_weather.csv",
+            "rows": 145223,
+            "columns_excluding_datetime": 23,
+            "start": "2002-01-08 02:00:00",
+            "end": "2018-08-03 00:00:00",
+            "invalid_timestamps": 0,
+            "duplicate_timestamps": 0,
+            "expected_hourly_timestamps": 145223,
+            "missing_hourly_timestamps": 0,
+            "off_grid_timestamps": 0,
+            "chronological_order": true,
+            "missing_cells": 0,
+            "rows_with_missing_values": 0,
+            "infinite_values": 0,
+            "nonpositive_load": 0,
+            "potential_iqr_outliers": 3456,
+            "train_rows": 116178,
+            "test_rows": 29045,
+            "train_end": "2015-04-10 19:00:00",
+            "test_start": "2015-04-10 20:00:00"
+        }
+    ],
+    "base_weather_alignment": {
+        "base_rows": 145224,
+        "weather_rows": 145223,
+        "common_timestamps": 145223,
+        "only_in_base": 1,
+        "only_in_weather": 0,
+        "only_in_base_train": 1,
+        "only_in_base_test": 0,
+        "aligned_train_rows": 116178,
+        "aligned_test_rows": 29045,
+        "common_columns": [
+            "MW",
+            "dayofweek",
+            "dow_cos",
+            "dow_sin",
+            "hour",
+            "hour_cos",
+            "hour_sin",
+            "is_holiday",
+            "is_weekend",
+            "lag_1",
+            "lag_168",
+            "lag_24",
+            "month",
+            "month_cos",
+            "month_sin",
+            "rolling_mean_168",
+            "rolling_mean_24",
+            "rolling_std_168",
+            "rolling_std_24"
+        ],
+        "weather_added_columns": [
+            "precipitation_lag1",
+            "relative_humidity_2m_lag1",
+            "temperature_2m_lag1",
+            "wind_speed_10m_lag1"
+        ],
+        "column_checks": [
+            {
+                "column": "MW",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "dayofweek",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "dow_cos",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "dow_sin",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "hour",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "hour_cos",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "hour_sin",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "is_holiday",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "is_weekend",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "lag_1",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "lag_168",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "lag_24",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "month",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "month_cos",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "month_sin",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "rolling_mean_168",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "rolling_mean_24",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "rolling_std_168",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            },
+            {
+                "column": "rolling_std_24",
+                "compared_rows": 145223,
+                "mismatch_rows": 0
+            }
+        ]
+    },
+    "total_issue_records": 10402,
+    "runtime_seconds": 1.2797,
+    "notes": [
+        "Audit only; source files are unchanged.",
+        "IQR outliers are candidates, not confirmed errors.",
+        "Missing and duplicate hours may relate to DST.",
+        "DST and timezone require separate verification.",
+        "Train/test boundary follows existing experiments.",
+        "Issue records may overlap.",
+        "Leakage assessment is performed in TN02."
+    ]
+}
