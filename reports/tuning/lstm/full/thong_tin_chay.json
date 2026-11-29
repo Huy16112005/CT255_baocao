@@ -1,0 +1,46 @@
+{
+  "method": "Optuna TPE - mo rong batch_size",
+  "target_trials": 30,
+  "search_space": {
+    "units": [
+      16,
+      32,
+      64
+    ],
+    "dense_units": [
+      8,
+      16,
+      32
+    ],
+    "learning_rate": [
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "batch_size": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2
+    ]
+  },
+  "seed": 42,
+  "lookback": 24,
+  "train_rows": 104562,
+  "val_rows": 11617,
+  "train_start": "2002-01-08 01:00:00",
+  "train_end": "2013-12-12 18:00:00",
+  "val_start": "2013-12-12 19:00:00",
+  "val_end": "2015-04-10 19:00:00",
+  "features": 18,
+  "max_epochs": 15,
+  "patience": 3,
+  "test_rows_not_used": 29045,
+  "keras_backend": "tensorflow",
+  "completed_trials": 30
+}

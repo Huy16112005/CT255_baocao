@@ -1,0 +1,18 @@
+{
+  "trial": 1,
+  "order": "(2, 0, 1)",
+  "seasonal_order": "(1, 0, 1, 24)",
+  "trend": "c",
+  "maxiter": 200,
+  "fit_hours": 8760,
+  "val_hours": 11617,
+  "is_baseline": 1,
+  "MAE": 266.927915,
+  "RMSE": 363.178893,
+  "MAPE (%)": 0.844268,
+  "converged": true,
+  "actual_iterations": 70.0,
+  "status": "ok",
+  "warnings": NaN,
+  "seconds": 33.43
+}

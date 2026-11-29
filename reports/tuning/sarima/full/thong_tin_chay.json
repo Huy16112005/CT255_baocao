@@ -1,0 +1,42 @@
+{
+  "method": "Grid Search",
+  "search_space": {
+    "p": [
+      1,
+      2
+    ],
+    "d": [
+      0
+    ],
+    "q": [
+      0,
+      1
+    ],
+    "P": [
+      0,
+      1
+    ],
+    "D": [
+      0
+    ],
+    "Q": [
+      0,
+      1
+    ],
+    "s": [
+      24
+    ]
+  },
+  "total_combinations": 16,
+  "completed": 16,
+  "fit_hours": 8760,
+  "val_hours": 11617,
+  "held_out_test_rows": 29045,
+  "maxiter_for_new_fits": 200,
+  "fit_limits_in_saved_results": [
+    60,
+    200
+  ],
+  "resume_policy": "Tái sử dụng kết quả đã hội tụ với cùng dữ liệu và cấu hình",
+  "selection_rule": "Chọn MAE Validation thấp nhất trong các cấu hình hội tụ"
+}

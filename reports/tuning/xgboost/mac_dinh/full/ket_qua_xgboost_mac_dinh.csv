@@ -1,0 +1,2 @@
+model,train_rows,val_rows,features,status,MAE,RMSE,MAPE (%),seconds
+XGBRegressor mac dinh,104562,11617,18,ok,294.583313,402.019822,0.899705,0.260000

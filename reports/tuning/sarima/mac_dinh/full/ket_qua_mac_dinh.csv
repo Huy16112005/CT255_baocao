@@ -1,0 +1,2 @@
+model,order,seasonal_order,trend,enforce_stationarity,enforce_invertibility,maxiter,actual_iterations,fit_hours,val_hours,status,MAE,RMSE,MAPE (%),seconds
+SARIMAX mac dinh statsmodels,"(1, 0, 0)","(0, 0, 0, 0)",None,True,True,200,0,8760,11617,ok,1033.551483,1347.163353,3.281072,0.130000

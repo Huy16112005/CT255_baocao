@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+xgboost
+holidays
+matplotlib
+scipy
+statsmodels
+tensorflow
+keras
+requests

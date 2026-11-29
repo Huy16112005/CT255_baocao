@@ -1,0 +1,10 @@
+{
+  "method": "Optuna TPE",
+  "mode": "full",
+  "trials": 30,
+  "train_rows": 104562,
+  "val_rows": 11617,
+  "held_out_test_rows": 29045,
+  "comparison_metric": "MAE validation (MW)",
+  "note": "Trial 1 la cau hinh goc; ket qua tot nhat trong pham vi da thu."
+}

@@ -1,0 +1,2 @@
+model,status,train_rows,train_windows,val_rows,feature_count,lookback,lstm_units,dense_units,optimizer,learning_rate,batch_size,max_epochs,epochs_ran,best_epoch,MAE,RMSE,MAPE (%),seconds
+LSTM co so,ok,104562,104539,11617,18,24,32,16,Adam,0.001000,32,15,15,15,337.535128,440.296908,1.015373,115.510000

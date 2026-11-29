@@ -1,0 +1,4 @@
+Mô hình A,Mô hình B,DM,p-value,Kết luận
+XGBoost,LSTM,-38.73,0.0,XGBoost chính xác hơn
+XGBoost,SARIMA,17.25,0.0,SARIMA chính xác hơn
+SARIMA,LSTM,-42.07,0.0,SARIMA chính xác hơn

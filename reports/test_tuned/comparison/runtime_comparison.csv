@@ -1,0 +1,4 @@
+model,runs,fit_seconds_mean,fit_seconds_std,predict_seconds_mean,predict_seconds_std
+SARIMA,1,25.678311,,1.896041,
+XGBoost,10,2.378237,0.036378,0.074473,0.001178
+LSTM,10,53.922730,0.248402,0.500793,0.018043
