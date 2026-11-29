@@ -1,0 +1,28 @@
+{
+    "run_id": "TN02_FIX_R01",
+    "status": "PASS_LOAD_CAUSALITY",
+    "imputation_method": "forward_fill",
+    "missing_load_hours": 30,
+    "duplicate_extra_rows": 4,
+    "base_rows": 145224,
+    "weather_rows": 145223,
+    "test_rows": 29045,
+    "observed_test_targets": 29042,
+    "causality_checks": 13,
+    "failed_causality_checks": 0,
+    "weather_features": [
+        "temperature_2m_lag1",
+        "relative_humidity_2m_lag1",
+        "wind_speed_10m_lag1",
+        "precipitation_lag1"
+    ],
+    "runtime_seconds": 3.6352915840107016,
+    "limitations": [
+        "Weather features preserved from V1.",
+        "Weather interpolation provenance unresolved.",
+        "Duplicate timestamp and DST policy unchanged.",
+        "Training target exclusion must be implemented in model scripts.",
+        "Evaluation mask must be applied when calculating metrics.",
+        "No model retraining performed."
+    ]
+}
