@@ -13,15 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 TUNED_FILE = (
     ROOT
-    / "reports/test_tuned_official/comparison/metrics_all_models.csv"
+    / "reports/test_tuned/comparison/metrics_all_models.csv"
 )
 
 WEATHER_FILE = (
     ROOT
-    / "reports/test_weather_official/comparison/metrics_all_weather_models.csv"
+    / "reports/test_weather/comparison/metrics_all_weather_models.csv"
 )
 
-OUT_DIR = ROOT / "reports/descriptive_statistics_official"
+OUT_DIR = ROOT / "reports/descriptive_statistics"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 METRICS = ["MAE", "RMSE", "MAPE (%)"]
