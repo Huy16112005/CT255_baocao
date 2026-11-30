@@ -1,0 +1,10 @@
+{
+  "method": "Optuna TPE",
+  "mode": "full",
+  "trials": 2,
+  "train_rows": 104562,
+  "val_rows": 11617,
+  "held_out_test_rows": 29045,
+  "comparison_metric": "MAE trên tập xác thực (MW)",
+  "note": "Thử nghiệm 1 là cấu hình ban đầu. Không dùng Test để chọn."
+}

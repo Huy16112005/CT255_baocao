@@ -1,0 +1,16 @@
+{
+  "trial": 2,
+  "units": 16,
+  "dense_units": 8,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "dropout": 0.0,
+  "status": "ok",
+  "is_first_config": 0,
+  "MAE": 221.57422059986868,
+  "MAPE (%)": 0.672478685559415,
+  "RMSE": 297.7442817480271,
+  "best_epoch": 14,
+  "epochs_ran": 15,
+  "seconds": 48.55
+}

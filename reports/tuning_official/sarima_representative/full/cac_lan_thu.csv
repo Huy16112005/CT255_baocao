@@ -1,0 +1,2 @@
+trial,order,seasonal_order,trend,maxiter,fit_hours,val_hours,is_baseline,MAE,RMSE,MAPE (%),converged,actual_iterations,status,warnings,seconds
+1,"(2, 0, 1)","(1, 0, 1, 24)",c,200,8760,11617,1,266.496675,361.366718,0.842308,True,50,ok,,25.980000

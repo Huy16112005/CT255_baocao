@@ -1,0 +1,3 @@
+trial,n_estimators,max_depth,learning_rate,subsample,is_baseline,train_rows,val_rows,MAE,RMSE,MAPE (%),status,seconds
+1,300,6,0.050000,0.800000,1,104562,11617,298.424934,406.490763,0.911917,ok,0.920000
+2,500,8,0.100000,0.800000,0,104562,11617,259.619376,365.948739,0.785168,ok,2.160000

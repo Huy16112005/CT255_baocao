@@ -1,0 +1,15 @@
+{
+  "trial": 2,
+  "n_estimators": 500,
+  "max_depth": 8,
+  "learning_rate": 0.1,
+  "subsample": 0.8,
+  "is_baseline": 0,
+  "train_rows": 104562,
+  "val_rows": 11617,
+  "MAE": 259.6193757264939,
+  "RMSE": 365.9487385891592,
+  "MAPE (%)": 0.7851676343831746,
+  "status": "ok",
+  "seconds": 2.16
+}
