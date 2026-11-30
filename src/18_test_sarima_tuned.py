@@ -8,11 +8,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from statsmodels.tsa.statespace.sarimax import SARIMAX
-from _tuning_shared import evaluate
+from _tuning_shared import evaluate, eligible_mask, TEST_START
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/processed/pjme_features.csv'
-OUT = ROOT / 'reports/test_tuned/sarima'
+OUT = ROOT / 'reports/test_tuned_official/sarima'
 
 
 def main():
@@ -27,11 +27,17 @@ def main():
         raise ValueError('Du lieu khong hop le')
 
     # 2. Chia du lieu theo ty le 80/20
-    n = int(len(df) * 0.8)
+    n = int((df.index < TEST_START).sum())
     w = 8760
 
     train = df.iloc[:n]
     test = df.iloc[n:]
+    assert len(test) == 29045 and test.index[0] == TEST_START
+    train_valid = eligible_mask(train.index)
+    test_valid = eligible_mask(test.index, evaluation=True)
+    assert int(test_valid.sum()) == 29039
+    print("Eligible Train targets:", int(train_valid.sum()))
+    print("Eligible Test targets:", int(test_valid.sum()))
 
     y = train['MW'].iloc[-w:].asfreq('h')
     seg = pd.concat([y, test['MW']]).asfreq('h')
@@ -44,6 +50,11 @@ def main():
         raise ValueError(
             'Chuoi du lieu thieu gio hoac khong lien tuc'
         )
+
+    fit_valid = eligible_mask(y.index)
+    y = y.where(fit_valid)
+    seg = pd.concat([y, test['MW'].where(test_valid)]).asfreq('h')
+    print("Eligible SARIMA fit targets:", int(fit_valid.sum()))
 
     # 3. Tao thu muc luu ket qua
     OUT.mkdir(parents=True, exist_ok=True)
@@ -86,6 +97,8 @@ def main():
         )
 
     fit_seconds = time.monotonic() - t
+    if not fit.mle_retvals.get('converged', False):
+        raise RuntimeError('SARIMA did not converge; no official metrics saved.')
 
     # 5. Du bao truoc mot gio tren tap Test
     print('Dang du bao mot buoc...', flush=True)
@@ -112,13 +125,14 @@ def main():
     actual = test['MW'].to_numpy()
     predicted = pred.to_numpy()
 
-    metrics = evaluate(actual, predicted)
+    metrics = evaluate(actual, predicted, eligible=test_valid)
     error = actual - predicted
 
     # 7. Luu gia tri du bao va sai so
     result = pd.DataFrame({
         'Datetime': test.index,
         'actual_MW': actual,
+        'eligible_evaluation': test_valid,
         'predicted_MW': predicted,
         'error_MW': error,
         'absolute_error_MW': np.abs(error),
@@ -142,6 +156,9 @@ def main():
         train_rows=len(train),
         fit_hours=w,
         test_rows=len(test),
+        eligible_train_rows=int(train_valid.sum()),
+        eligible_fit_rows=int(fit_valid.sum()),
+        eligible_test_rows=int(test_valid.sum()),
         fit_start=str(y.index[0]),
         fit_end=str(y.index[-1]),
         test_start=str(test.index[0]),
@@ -207,7 +224,7 @@ def main():
     # 10. Ve bieu do phan bo sai so
     fig, ax = plt.subplots(figsize=(9, 5))
 
-    ax.hist(error, bins=60)
+    ax.hist(error[test_valid], bins=60)
     ax.axvline(0, linestyle='--')
 
     ax.set(
