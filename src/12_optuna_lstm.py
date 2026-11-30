@@ -39,6 +39,7 @@ import keras
 from sklearn.preprocessing import StandardScaler
 from optuna.trial import TrialState
 
+from _tuning_shared import eligible_mask
 from _tuning_shared import (
     get_sets,
     evaluate,
@@ -698,6 +699,7 @@ def run(
     train_hours=None,
     epochs=None,
     plot_only=False,
+    representative=False,
 ):
 
     total = (
@@ -716,13 +718,20 @@ def run(
         )
     )
 
+    if representative:
+        total = 2
+
     if total < 1 or max_epochs < 1:
         raise ValueError(
             "trials va epochs phai >= 1"
         )
 
     # THU MUC MOI, KHONG GHI DE NGHIEN CUU CU
-    folder = output_dir("lstm", mode)
+    folder = output_dir(
+        "lstm_representative"
+        if representative else "lstm",
+        mode
+    )
 
     csv_path = (
         folder / "cac_lan_thu.csv"
@@ -822,6 +831,12 @@ def run(
     # CHUAN HOA NHU LSTM CO SO
     # --------------------------------------
 
+    train_valid = eligible_mask(selected.index)
+
+    val_valid = eligible_mask(
+        val.index, evaluation=True
+    )
+
     scaler_x = StandardScaler()
     scaler_y = StandardScaler()
 
@@ -829,7 +844,11 @@ def run(
         selected[features]
     ).astype(np.float32)
 
-    ytr = scaler_y.fit_transform(
+    scaler_y.fit(
+        selected.loc[train_valid, ["MW"]]
+    )
+
+    ytr = scaler_y.transform(
         selected[["MW"]]
     ).astype(np.float32).ravel()
 
@@ -879,6 +898,18 @@ def run(
 
     assert len(xtr_win) == len(ytr_win)
     assert len(xval_win) == len(val)
+
+    # Construct all chronological windows FIRST.
+    # Then remove windows with invalid target values.
+    window_valid = train_valid[LOOKBACK - 1:]
+
+    assert len(window_valid) == len(xtr_win)
+
+    xtr_win = xtr_win[window_valid]
+    ytr_win = ytr_win[window_valid]
+
+    print("Eligible LSTM training windows:", len(xtr_win))
+    print("Eligible Validation targets:", val_valid.sum())
 
     # --------------------------------------
     # THONG TIN THUC NGHIEM
@@ -976,6 +1007,15 @@ def run(
         study.enqueue_trial(
             FIRST_TRIAL
         )
+
+        if representative:
+            study.enqueue_trial({
+                "units": 16,
+                "dense_units": 8,
+                "learning_rate": 0.001,
+                "batch_size": 64,
+                "dropout": 0.0
+            })
 
     print("\nLSTM - OPTUNA TPE MO RONG")
 
@@ -1086,8 +1126,8 @@ def run(
                 ytr_win,
 
                 validation_data=(
-                    xval_win,
-                    yval_scaled,
+                    xval_win[val_valid],
+                    yval_scaled[val_valid],
                 ),
 
                 epochs=max_epochs,
@@ -1125,6 +1165,7 @@ def run(
             metrics = evaluate(
                 val["MW"].to_numpy(),
                 predictions,
+                eligible=val_valid,
             )
 
             for key, value in metrics.items():
@@ -1349,6 +1390,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--plot-only",
         action="store_true",
+    )
+
+    parser.add_argument(
+        "--representative",
+        action="store_true"
     )
 
     run(**vars(parser.parse_args()))

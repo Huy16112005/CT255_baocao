@@ -22,6 +22,7 @@ import pandas as pd
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
+from _tuning_shared import eligible_mask
 from _tuning_shared import get_sets, evaluate, output_dir, record_csv, finish
 
 MAXITER = 200
@@ -207,15 +208,26 @@ def plot_results(rows, folder):
 
 
 def run(mode="quick", val_hours=None, fit_hours=None, maxiter=None,
-        plot_only=False, check_only=False):
+        plot_only=False, check_only=False, representative=False):
     configs = make_grid()
+
+    if representative:
+        configs = [
+            {
+                "order": BASE_ORDER,
+                "seasonal_order": BASE_SEASONAL
+            }
+        ]
     n_iter = MAXITER if maxiter is None else int(maxiter)
     print(f"Grid Search SARIMA: {len(configs)} thử nghiệm | maxiter = {n_iter}")
     print("Thử nghiệm 1:", configs[0])
     if check_only:
         return
 
-    folder = output_dir("sarima", mode)
+    folder = output_dir(
+        "sarima_representative" if representative else "sarima",
+        mode
+    )
     csv_path = folder / "cac_lan_thu.csv"
     if plot_only:
         if not csv_path.exists():
@@ -234,6 +246,24 @@ def run(mode="quick", val_hours=None, fit_hours=None, maxiter=None,
     series = pd.concat([y_train, y_val]).asfreq("h")
     if series.isna().any():
         raise ValueError("Có khoảng trống giữa Train và Validation")
+
+    # Preserve the original hourly index.
+    train_valid = eligible_mask(y_train.index)
+    val_valid = eligible_mask(
+        y_val.index, evaluation=True
+    )
+
+    # Invalid targets are missing observations
+    # for SARIMA estimation and state updates.
+    y_train = y_train.where(train_valid)
+
+    series = pd.concat([
+        y_train,
+        y_val.where(val_valid)
+    ]).asfreq("h")
+
+    print("Eligible SARIMA fit targets:", train_valid.sum())
+    print("Eligible Validation targets:", val_valid.sum())
 
     # Doc CSV de tiep tuc ma khong tinh lai cau hinh da hoi tu.
     # Giu nguyen maxiter goc cua tung dong, khong thay doi lich su tinh toan.
@@ -303,7 +333,7 @@ def run(mode="quick", val_hours=None, fit_hours=None, maxiter=None,
                 prediction = fitted.apply(series, refit=False).get_prediction(
                     start=len(y_train), end=len(series) - 1, dynamic=False
                 ).predicted_mean
-                row.update(evaluate(y_val.to_numpy(), prediction.to_numpy()))
+                row.update(evaluate(y_val.to_numpy(), prediction.to_numpy(), eligible=val_valid))
                 row["converged"] = bool(fitted.mle_retvals.get("converged", False))
                 iterations = fitted.mle_retvals.get("iterations")
                 row["actual_iterations"] = (
@@ -348,7 +378,8 @@ def run(mode="quick", val_hours=None, fit_hours=None, maxiter=None,
         print(f"MAE: {best['MAE']:.2f} MW")
         print(f"RMSE: {best['RMSE']:.2f} MW")
         print(f"MAPE: {best['MAPE (%)']:.2f}%")
-    plot_results(rows, folder)
+    if not representative:
+        plot_results(rows, folder)
 
 
 if __name__ == "__main__":
@@ -359,4 +390,5 @@ if __name__ == "__main__":
     parser.add_argument("--maxiter", type=int)
     parser.add_argument("--plot-only", action="store_true")
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--representative", action="store_true")
     run(**vars(parser.parse_args()))

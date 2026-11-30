@@ -19,6 +19,7 @@ import optuna
 import pandas as pd
 from xgboost import XGBRegressor
 
+from _tuning_shared import eligible_mask
 from _tuning_shared import (
     get_sets,
     evaluate,
@@ -356,9 +357,14 @@ def run(
     val_hours=None,
     train_hours=None,
     plot_only=False,
+    representative=False,
 ):
 
-    folder = output_dir("xgboost", mode)
+    folder = output_dir(
+        "xgboost_representative"
+        if representative else "xgboost",
+        mode
+    )
 
     # ====================================
     # CHỈ VẼ HÌNH, KHÔNG HUẤN LUYỆN LẠI
@@ -404,13 +410,22 @@ def run(
         if c != "MW"
     ]
 
+    train_valid = eligible_mask(selected.index)
+
+    val_valid = eligible_mask(
+        val.index, evaluation=True
+    )
+
     x_train = selected[features].to_numpy(
         dtype=np.float32
-    )
+    )[train_valid]
 
     y_train = selected["MW"].to_numpy(
         dtype=np.float32
-    )
+    )[train_valid]
+
+    print("Eligible Train targets:", train_valid.sum())
+    print("Eligible Validation targets:", val_valid.sum())
 
     x_val = val[features].to_numpy(
         dtype=np.float32
@@ -426,6 +441,9 @@ def run(
         trials if trials is not None
         else (8 if mode == "quick" else 30)
     )
+
+    if representative:
+        total = 2
 
     if total < 1:
         raise ValueError(
@@ -474,7 +492,7 @@ def run(
             prediction = model.predict(x_val)
 
             row.update(
-                evaluate(y_val, prediction)
+                evaluate(y_val, prediction, eligible=val_valid)
             )
 
             row["status"] = "ok"
@@ -523,6 +541,14 @@ def run(
     # Thử nghiệm 1 sử dụng cấu hình ban đầu
     study.enqueue_trial(INITIAL)
 
+    if representative:
+        study.enqueue_trial({
+            "n_estimators": 500,
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "subsample": 0.8
+        })
+
     study.optimize(
         objective,
         n_trials=total,
@@ -552,7 +578,8 @@ def run(
     finish(rows, folder, meta)
 
     # Vẽ hai biểu đồ sau khi chạy xong
-    ve_bieu_do(rows, folder)
+    if not representative:
+        ve_bieu_do(rows, folder)
 
 
 if __name__ == "__main__":
@@ -587,6 +614,11 @@ if __name__ == "__main__":
             "Chỉ vẽ biểu đồ từ CSV, "
             "không chạy lại Optuna"
         ),
+    )
+
+    parser.add_argument(
+        "--representative",
+        action="store_true"
     )
 
     run(**vars(parser.parse_args()))
