@@ -12,7 +12,7 @@ from _tuning_shared import evaluate, eligible_mask, TEST_START
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/processed/pjme_features.csv'
-OUT = ROOT / 'reports/test_tuned_official/sarima'
+OUT = ROOT / 'reports/test_tuned/sarima'
 
 
 def main():
@@ -59,10 +59,8 @@ def main():
     # 3. Tao thu muc luu ket qua
     OUT.mkdir(parents=True, exist_ok=True)
 
-    if (OUT / 'metrics_sarima.csv').exists():
-        raise FileExistsError(
-            'Da co ket qua. Hay sao luu truoc khi chay lai.'
-        )
+    if any(OUT.iterdir()):
+        print(f"Replacing previous results in {OUT}", flush=True)
 
     print(
         f'Train: {len(train)} | '
