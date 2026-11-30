@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 
-WEATHER_DIR = ROOT / "reports/test_weather_official"
+WEATHER_DIR = ROOT / "reports/test_weather"
 
 XGB_DIR = WEATHER_DIR / "xgboost"
 
@@ -86,6 +86,7 @@ def load_metrics():
         "condition",
         "seed",
         "n_features",
+        "eligible_test_rows",
         "MAE",
         "RMSE",
         "MAPE (%)",
@@ -113,6 +114,7 @@ def load_metrics():
         df = df[required_columns].copy()
 
         assert len(df) == 20
+        assert (df['eligible_test_rows'] == 29039).all()
 
         assert not df.isna().any().any()
 
@@ -968,11 +970,7 @@ def main():
     )
 
     if any(OUT.iterdir()):
-
-        raise FileExistsError(
-            "Thu muc comparison da co ket qua. "
-            "Hay sao luu truoc khi chay lai."
-        )
+        print(f"Replacing previous results in {OUT}", flush=True)
 
     results.to_csv(
         OUT / "metrics_all_weather_models.csv",
