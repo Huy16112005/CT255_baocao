@@ -7,6 +7,7 @@ Su dung ket qua cua 40 lan thuc nghiem.
 """
 
 from pathlib import Path
+from _tuning_shared import eligible_mask, evaluate
 
 import numpy as np
 import pandas as pd
@@ -23,7 +24,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 
-WEATHER_DIR = ROOT / "reports/test_weather"
+WEATHER_DIR = ROOT / "reports/test_weather_official"
 
 XGB_DIR = WEATHER_DIR / "xgboost"
 
@@ -264,16 +265,11 @@ def validate_predictions(results):
                         atol=1e-8
                     )
 
-                # Kiem tra lai MAE va RMSE
-                error = actual - pred
-
-                mae = np.mean(
-                    np.abs(error)
-                )
-
-                rmse = np.sqrt(
-                    np.mean(error ** 2)
-                )
+                # Verify the common official evaluation mask.
+                mask = eligible_mask(index, evaluation=True)
+                assert int(mask.sum()) == 29039
+                assert np.array_equal(subset['eligible_evaluation'].to_numpy(), mask)
+                scores = evaluate(actual, pred, eligible=mask)
 
                 recorded = results[
                     (results["model"] == model)
@@ -284,12 +280,10 @@ def validate_predictions(results):
                     & (results["seed"] == seed)
                 ].iloc[0]
 
+                assert int(recorded["eligible_test_rows"]) == 29039
                 np.testing.assert_allclose(
-                    [mae, rmse],
-                    [
-                        recorded["MAE"],
-                        recorded["RMSE"]
-                    ],
+                    [scores[m] for m in METRICS],
+                    [recorded[m] for m in METRICS],
                     rtol=1e-5,
                     atol=1e-3
                 )
