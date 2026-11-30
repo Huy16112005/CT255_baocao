@@ -24,12 +24,12 @@ import matplotlib.pyplot as plt
 import keras
 
 from sklearn.preprocessing import StandardScaler
-from _tuning_shared import evaluate
+from _tuning_shared import evaluate, eligible_mask, TEST_START
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/processed/pjme_features.csv'
-OUT = ROOT / 'reports/test_tuned/lstm'
+OUT = ROOT / 'reports/test_tuned_official/lstm'
 
 SEEDS = list(range(1, 11))
 METRICS = ['MAE', 'RMSE', 'MAPE (%)']
@@ -126,12 +126,18 @@ def main():
         raise ValueError('So dac trung khong bang 18')
 
     # 4. Chia Train / Validation / Test
-    train_end = int(len(df) * 0.8)
+    train_end = int((df.index < TEST_START).sum())
     val_n = int(train_end * 0.1)
 
     train = df.iloc[:train_end - val_n]
     val = df.iloc[train_end - val_n:train_end]
     test = df.iloc[train_end:]
+    assert len(test) == 29045 and test.index[0] == TEST_START
+    train_valid = eligible_mask(train.index)
+    test_valid = eligible_mask(test.index, evaluation=True)
+    assert int(test_valid.sum()) == 29039
+    print("Eligible Train targets:", int(train_valid.sum()))
+    print("Eligible Test targets:", int(test_valid.sum()))
 
     print(f'Tong so quan sat: {len(df)}')
     print(f'Train ban dau: {train_end}')
@@ -161,14 +167,15 @@ def main():
     # Chi fit scaler tren tap Train
     scaler_x = StandardScaler()
     scaler_y = StandardScaler()
+    val_valid = eligible_mask(val.index)
+    print('Eligible Validation targets:', int(val_valid.sum()))
 
     xtr = scaler_x.fit_transform(
         train[features]
     ).astype(np.float32)
 
-    ytr = scaler_y.fit_transform(
-        train[['MW']]
-    ).astype(np.float32).ravel()
+    scaler_y.fit(train.loc[train_valid, ['MW']])
+    ytr = scaler_y.transform(train[['MW']]).astype(np.float32).ravel()
 
     xval = scaler_x.transform(
         val[features]
@@ -208,6 +215,11 @@ def main():
     assert len(X_train) == len(y_train)
     assert len(X_val) == len(y_val)
     assert len(X_test) == len(actual)
+    window_valid = train_valid[LOOKBACK - 1:]
+    X_train = X_train[window_valid]
+    y_train = y_train[window_valid]
+    X_val = X_val[val_valid]
+    y_val = y_val[val_valid]
 
     print('\nKich thuoc du lieu LSTM:')
     print('X_train:', X_train.shape)
@@ -220,7 +232,8 @@ def main():
 
     predictions = pd.DataFrame({
         'Datetime': test.index,
-        'actual_MW': actual
+        'actual_MW': actual,
+        'eligible_evaluation': test_valid
     })
 
     # 8. Thuc nghiem 10 lan
@@ -323,7 +336,7 @@ def main():
         predict_seconds = time.monotonic() - t
 
         # 11. Tinh cac do do danh gia
-        metrics = evaluate(actual, pred)
+        metrics = evaluate(actual, pred, eligible=test_valid)
         error = actual - pred
 
         row = {
@@ -334,6 +347,9 @@ def main():
             'train_rows': len(train),
             'val_rows': len(val),
             'test_rows': len(test),
+            'eligible_train_rows': int(train_valid.sum()),
+            'eligible_test_rows': int(test_valid.sum()),
+            'eligible_val_rows': int(val_valid.sum()),
             'train_windows': len(X_train),
             'n_features': len(features),
             'epochs_run': epochs_run,
@@ -350,6 +366,7 @@ def main():
         result = pd.DataFrame({
             'Datetime': test.index,
             'actual_MW': actual,
+            'eligible_evaluation': test_valid,
             'predicted_MW': pred,
             'error_MW': error,
             'absolute_error_MW': np.abs(error),
@@ -464,7 +481,7 @@ def main():
     fig, ax = plt.subplots(figsize=(9, 5))
 
     ax.hist(
-        representative['error_MW'],
+        representative.loc[representative['eligible_evaluation'], 'error_MW'],
         bins=60
     )
 
