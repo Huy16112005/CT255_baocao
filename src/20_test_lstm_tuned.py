@@ -29,7 +29,7 @@ from _tuning_shared import evaluate, eligible_mask, TEST_START
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/processed/pjme_features.csv'
-OUT = ROOT / 'reports/test_tuned_official/lstm'
+OUT = ROOT / 'reports/test_tuned/lstm'
 
 SEEDS = list(range(1, 11))
 METRICS = ['MAE', 'RMSE', 'MAPE (%)']
@@ -158,10 +158,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     if any(OUT.iterdir()):
-        raise FileExistsError(
-            'Thu muc da co ket qua. '
-            'Hay sao luu truoc khi chay lai.'
-        )
+        print(f"Replacing previous results in {OUT}", flush=True)
 
     # 6. Chuan hoa du lieu
     # Chi fit scaler tren tap Train
