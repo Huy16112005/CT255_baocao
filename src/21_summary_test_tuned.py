@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 
-BASE = ROOT / 'reports/test_tuned_official'
+BASE = ROOT / 'reports/test_tuned'
 OUT = BASE / 'comparison'
 
 OUT.mkdir(parents=True, exist_ok=True)
