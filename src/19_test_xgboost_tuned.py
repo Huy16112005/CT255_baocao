@@ -13,12 +13,12 @@ matplotlib.use('Agg')
 
 import matplotlib.pyplot as plt
 from xgboost import XGBRegressor
-from _tuning_shared import evaluate
+from _tuning_shared import evaluate, eligible_mask, TEST_START
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/processed/pjme_features.csv'
-OUT = ROOT / 'reports/test_tuned/xgboost'
+OUT = ROOT / 'reports/test_tuned_official/xgboost'
 
 SEEDS = list(range(1, 11))
 METRICS = ['MAE', 'RMSE', 'MAPE (%)']
@@ -56,10 +56,16 @@ def main():
         raise ValueError('Chuoi du lieu khong lien tuc')
 
     # 2. Chia du lieu theo ty le 80/20
-    n = int(len(df) * 0.8)
+    n = int((df.index < TEST_START).sum())
 
     train = df.iloc[:n]
     test = df.iloc[n:]
+    assert len(test) == 29045 and test.index[0] == TEST_START
+    train_valid = eligible_mask(train.index)
+    test_valid = eligible_mask(test.index, evaluation=True)
+    assert int(test_valid.sum()) == 29039
+    print("Eligible Train targets:", int(train_valid.sum()))
+    print("Eligible Test targets:", int(test_valid.sum()))
 
     X_train = train.drop(columns=['MW'])
     y_train = train['MW']
@@ -92,7 +98,8 @@ def main():
 
     predictions = pd.DataFrame({
         'Datetime': test.index,
-        'actual_MW': actual
+        'actual_MW': actual,
+        'eligible_evaluation': test_valid
     })
 
     # 4. Thuc nghiem 10 lan
@@ -112,7 +119,7 @@ def main():
 
         t = time.monotonic()
 
-        model.fit(X_train, y_train)
+        model.fit(X_train.loc[train_valid], y_train.loc[train_valid])
 
         fit_seconds = time.monotonic() - t
 
@@ -126,7 +133,7 @@ def main():
         predict_seconds = time.monotonic() - t
 
         # 5. Tinh cac chi so danh gia
-        metrics = evaluate(actual, pred)
+        metrics = evaluate(actual, pred, eligible=test_valid)
         error = actual - pred
 
         row = {
@@ -136,6 +143,8 @@ def main():
             **CONFIG,
             'train_rows': len(train),
             'test_rows': len(test),
+            'eligible_train_rows': int(train_valid.sum()),
+            'eligible_test_rows': int(test_valid.sum()),
             'n_features': X_train.shape[1],
             'fit_seconds': fit_seconds,
             'predict_seconds': predict_seconds,
@@ -148,6 +157,7 @@ def main():
         result = pd.DataFrame({
             'Datetime': test.index,
             'actual_MW': actual,
+            'eligible_evaluation': test_valid,
             'predicted_MW': pred,
             'error_MW': error,
             'absolute_error_MW': np.abs(error),
@@ -252,7 +262,7 @@ def main():
     fig, ax = plt.subplots(figsize=(9, 5))
 
     ax.hist(
-        representative['error_MW'],
+        representative.loc[representative['eligible_evaluation'], 'error_MW'],
         bins=60
     )
 
