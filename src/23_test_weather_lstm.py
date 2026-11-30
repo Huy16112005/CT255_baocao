@@ -44,7 +44,7 @@ WEATHER_FILE = (
     ROOT / "data/processed/pjme_features_weather.csv"
 )
 
-OUT = ROOT / "reports/test_weather_official/lstm"
+OUT = ROOT / "reports/test_weather/lstm"
 
 SEEDS = list(range(1, 11))
 
@@ -977,11 +977,7 @@ def main():
 
     # Bao ve ket qua da co
     if any(OUT.iterdir()):
-
-        raise FileExistsError(
-            "Thu muc da co ket qua. "
-            "Hay sao luu truoc khi chay lai."
-        )
+        print(f"Replacing previous results in {OUT}", flush=True)
 
     (OUT / "histories").mkdir(
         exist_ok=True
