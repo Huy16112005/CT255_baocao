@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 
-BASE = ROOT / 'reports/test_tuned'
+BASE = ROOT / 'reports/test_tuned_official'
 OUT = BASE / 'comparison'
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -69,6 +69,9 @@ datasets = {
     'LSTM': lstm
 }
 
+
+for name, df in datasets.items():
+    assert (df['eligible_test_rows'] == 29039).all(), name
 
 # 3. Tong hop ket qua tat ca cac lan chay
 all_runs = []
@@ -428,10 +431,15 @@ for name, df in [
         )
 
 
+for df in [pred_sarima, pred_xgboost, pred_lstm]:
+    assert int(df['eligible_evaluation'].sum()) == 29039
+    assert df['eligible_evaluation'].equals(pred_sarima['eligible_evaluation'])
+
 # 13. Tong hop du bao cua ba mo hinh
 predictions = pd.DataFrame({
     'Datetime': pred_sarima['Datetime'],
     'actual_MW': pred_sarima['actual_MW'],
+    'eligible_evaluation': pred_sarima['eligible_evaluation'],
     'SARIMA': pred_sarima['predicted_MW'],
     'XGBoost': pred_xgboost['predicted_MW'],
     'LSTM': pred_lstm['predicted_MW']
