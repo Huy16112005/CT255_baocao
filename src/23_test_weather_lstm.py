@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 import keras
 
 from sklearn.preprocessing import StandardScaler
-from _tuning_shared import evaluate
+from _tuning_shared import evaluate, eligible_mask
 
 
 # ==================================================
@@ -44,7 +44,7 @@ WEATHER_FILE = (
     ROOT / "data/processed/pjme_features_weather.csv"
 )
 
-OUT = ROOT / "reports/test_weather/lstm"
+OUT = ROOT / "reports/test_weather_official/lstm"
 
 SEEDS = list(range(1, 11))
 
@@ -223,14 +223,17 @@ def prepare_data(df, condition):
     # Chi fit scaler tren tap Train thuc te
     scaler_x = StandardScaler()
     scaler_y = StandardScaler()
+    train_valid = eligible_mask(train.index)
+    val_valid = eligible_mask(val.index)
+    test_valid = eligible_mask(test.index, evaluation=True)
+    assert int(test_valid.sum()) == 29039
 
     xtr = scaler_x.fit_transform(
         train[features]
     ).astype(np.float32)
 
-    ytr = scaler_y.fit_transform(
-        train[["MW"]]
-    ).astype(np.float32).ravel()
+    scaler_y.fit(train.loc[train_valid, ["MW"]])
+    ytr = scaler_y.transform(train[["MW"]]).astype(np.float32).ravel()
 
     xval = scaler_x.transform(
         val[features]
@@ -274,6 +277,14 @@ def prepare_data(df, condition):
     assert len(X_train) == 104538
     assert len(X_val) == 11617
     assert len(X_test) == 29045
+    window_valid = train_valid[LOOKBACK - 1:]
+    X_train = X_train[window_valid]
+    y_train = y_train[window_valid]
+    X_val = X_val[val_valid]
+    y_val = y_val[val_valid]
+    print("Eligible Train windows:", len(X_train))
+    print("Eligible Validation:", int(val_valid.sum()))
+    print("Eligible Test:", int(test_valid.sum()))
 
     print("\n" + "=" * 65)
     print("DIEU KIEN:", condition)
@@ -321,6 +332,9 @@ def prepare_data(df, condition):
         "X_test": X_test,
         "actual": actual,
         "test_index": test.index,
+        "test_valid": test_valid,
+        "eligible_train_rows": int(train_valid.sum()),
+        "eligible_val_rows": int(val_valid.sum()),
         "scaler_y": scaler_y,
         "n_features": len(features),
         "train_rows": len(train),
@@ -439,7 +453,7 @@ def run_experiment(data, condition, seed):
 
     actual = data["actual"]
 
-    metrics = evaluate(actual, pred)
+    metrics = evaluate(actual, pred, eligible=data['test_valid'])
 
     row = {
         "model": "LSTM",
@@ -450,6 +464,9 @@ def run_experiment(data, condition, seed):
         "train_rows": data["train_rows"],
         "val_rows": data["val_rows"],
         "test_rows": data["test_rows"],
+        "eligible_train_rows": data["eligible_train_rows"],
+        "eligible_val_rows": data["eligible_val_rows"],
+        "eligible_test_rows": int(data["test_valid"].sum()),
         "train_windows": len(data["X_train"]),
         "epochs_run": epochs_run,
         "best_epoch": best_epoch,
@@ -464,6 +481,7 @@ def run_experiment(data, condition, seed):
         "condition": condition,
         "seed": seed,
         "actual_MW": actual,
+        "eligible_evaluation": data["test_valid"],
         "predicted_MW": pred,
         "error_MW": actual - pred,
     })
