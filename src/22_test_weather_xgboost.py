@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from xgboost import XGBRegressor
+from _tuning_shared import evaluate, eligible_mask
 
 # ==================================================
 # 1. THIET LAP DUONG DAN VA SIEU THAM SO
@@ -15,8 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_FILE = ROOT / "data/processed/pjme_features.csv"
 WEATHER_FILE = ROOT / "data/processed/pjme_features_weather.csv"
 
-OUT = ROOT / "reports/test_weather/xgboost"
+OUT = ROOT / "reports/test_weather_official/xgboost"
 OUT.mkdir(parents=True, exist_ok=True)
+if any(OUT.iterdir()):
+    raise FileExistsError(f"Existing results: {OUT}")
 
 SEEDS = list(range(1, 11))
 
@@ -28,7 +31,8 @@ PARAMS = {
     "learning_rate": 0.1,
     "subsample": 0.8,
     "objective": "reg:squarederror",
-    "n_jobs": -1,
+    "n_jobs": 2,
+    "tree_method": "hist",
 }
 
 METRICS = ["MAE", "RMSE", "MAPE (%)"]
@@ -83,6 +87,12 @@ test_mask = common_index >= TEST_START
 
 assert train_mask.sum() == 116178
 assert test_mask.sum() == 29045
+train_valid = eligible_mask(common_index[train_mask])
+test_valid = eligible_mask(common_index[test_mask], evaluation=True)
+assert int(train_valid.sum()) == 116150
+assert int(test_valid.sum()) == 29039
+print("Eligible Train:", int(train_valid.sum()))
+print("Eligible Test:", int(test_valid.sum()))
 
 print("=" * 65)
 print("THUC NGHIEM DOI CHUNG XGBOOST")
@@ -98,23 +108,6 @@ print("So dac trung Weather:", len(weather_features))
 # ==================================================
 # 3. HAM DANH GIA
 # ==================================================
-
-def evaluate(y_true, y_pred):
-    error = y_true - y_pred
-
-    mae = np.mean(np.abs(error))
-    rmse = np.sqrt(np.mean(error ** 2))
-
-    mask = y_true != 0
-    mape = np.mean(
-        np.abs(error[mask] / y_true[mask])
-    ) * 100
-
-    return {
-        "MAE": mae,
-        "RMSE": rmse,
-        "MAPE (%)": mape,
-    }
 
 # ==================================================
 # 4. THUC NGHIEM 20 LAN
@@ -145,7 +138,7 @@ for seed in SEEDS:
 
         start = time.perf_counter()
 
-        model.fit(X_train, y_train)
+        model.fit(X_train.loc[train_valid], y_train.loc[train_valid])
 
         fit_seconds = time.perf_counter() - start
 
@@ -158,13 +151,17 @@ for seed in SEEDS:
         actual = y_test.to_numpy(dtype=float)
         pred = np.asarray(pred, dtype=float)
 
-        scores = evaluate(actual, pred)
+        scores = evaluate(actual, pred, eligible=test_valid)
 
         rows.append({
             "model": "XGBoost",
             "condition": condition,
             "seed": seed,
             "n_features": len(features),
+            "train_rows": int(train_mask.sum()),
+            "test_rows": int(test_mask.sum()),
+            "eligible_train_rows": int(train_valid.sum()),
+            "eligible_test_rows": int(test_valid.sum()),
             **scores,
             "fit_seconds": fit_seconds,
             "predict_seconds": predict_seconds,
@@ -175,6 +172,7 @@ for seed in SEEDS:
             "condition": condition,
             "seed": seed,
             "actual_MW": actual,
+            "eligible_evaluation": test_valid,
             "predicted_MW": pred,
             "error_MW": actual - pred,
         })
