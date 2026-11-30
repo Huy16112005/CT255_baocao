@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_FILE = ROOT / "data/processed/pjme_features.csv"
 WEATHER_FILE = ROOT / "data/processed/pjme_features_weather.csv"
 
-OUT = ROOT / "reports/test_weather_official/xgboost"
+OUT = ROOT / "reports/test_weather/xgboost"
 OUT.mkdir(parents=True, exist_ok=True)
 if any(OUT.iterdir()):
-    raise FileExistsError(f"Existing results: {OUT}")
+    print(f"Replacing previous results in {OUT}", flush=True)
 
 SEEDS = list(range(1, 11))
 
