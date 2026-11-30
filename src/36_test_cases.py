@@ -390,6 +390,9 @@ def tc14():
         hist = np.lib.stride_tricks.sliding_window_view(base.MW.to_numpy(float),w)[:-1]
         close(extended[f"rolling_mean_{w}"].iloc[w:],hist.mean(axis=1),atol=1e-6,rtol=1e-9)
         close(extended[f"rolling_std_{w}"].iloc[w:],hist.std(axis=1,ddof=1),atol=1e-5,rtol=1e-7)
+    max_csv_delta = 0.0
+    max_raw_metric_delta = 0.0
+    max_restored_metric_delta = 0.0
     for kind, frame, mask, train_n, train_valid_n, summary_file in [
         ("validation",val,eligible_mask(val.index,evaluation=True),104550,104525,"improvement_summary.csv"),
         ("test",test,test_mask,116167,116139,"test_improvement_summary.csv")]:
@@ -403,7 +406,34 @@ def tc14():
             group = metrics.loc[metrics.condition==condition].sort_values("seed")
             require(group.seed.tolist()==SEEDS and (group.n_features==nf).all(), "TN09 seeds/features")
             require((group.train_rows==train_n).all() and (group.eligible_train_rows==train_valid_n).all(), "TN09 training counts")
-            values[condition] = np.stack([check_scores(frame.MW,pred[f"{condition.lower()}_seed_{s}"],mask,group.loc[group.seed==s].iloc[0]) for s in SEEDS])
+            checked = []
+            # XGBoost predict() produces float32. TN09 stores those arrays
+            # directly in CSV; pandas' default float64 read does not restore
+            # the exact original binary float32 values.
+            # Validation also used float32 targets; Test used float64 targets.
+            target = frame.MW.to_numpy(dtype=np.float32 if kind == "validation" else np.float64)
+            for seed in SEEDS:
+                raw = pred[f"{condition.lower()}_seed_{seed}"].to_numpy(dtype=np.float64)
+                restored32 = raw.astype(np.float32)
+                restored = restored32.astype(np.float64)
+                require(np.isfinite(restored).all(), "Nonfinite TN09 forecast")
+                # Verify restoration changes each decimal by at most half
+                # of its adjacent float32 spacing (plus float64 roundoff).
+                toward = np.where(raw >= restored, np.float32(np.inf), np.float32(-np.inf))
+                adjacent = np.nextafter(restored32, toward).astype(np.float64)
+                limit = 0.5 * np.abs(adjacent - restored) + 2 * np.abs(np.spacing(raw))
+                error = np.abs(raw - restored)
+                require((error <= limit).all(), "Invalid float32 restoration")
+                max_csv_delta = max(max_csv_delta, float(error.max()))
+                stored = group.loc[group.seed == seed].iloc[0]
+                original = np.asarray([stored[k] for k in METRICS], dtype=float)
+                raw_scores = independent_metrics(target, raw, mask)
+                max_raw_metric_delta = max(max_raw_metric_delta, float(np.abs(raw_scores - original).max()))
+                # Keep the original numerical comparison tolerances unchanged.
+                scores = check_scores(target, restored, mask, stored)
+                max_restored_metric_delta = max(max_restored_metric_delta, float(np.abs(scores - original).max()))
+                checked.append(scores)
+            values[condition] = np.stack(checked)
         delta = values["Base"]-values["Inherited"]
         agg = pd.read_csv(TN09 / summary_file).set_index("metric").loc[METRICS]
         close(agg.base_mean,values["Base"].mean(axis=0),atol=1e-5,rtol=1e-8)
@@ -411,7 +441,10 @@ def tc14():
         np.testing.assert_array_equal(agg.improved_pairs.to_numpy(),(delta>0).sum(axis=0))
         if kind=="validation":
             require(delta[0,0]>0 and delta[:,0].mean()>0 and (delta[:,0]>0).sum()>=6, "Validation selection rule")
-    return "4 causal inherited features; 40 runs verified from saved predictions; locked Validation selection; no model replacement"
+    return ("4 causal inherited features; 40 runs verified; locked Validation selection; no model replacement; "
+            f"float32 CSV restoration: max forecast delta={max_csv_delta:.9g} MW; "
+            f"max raw metric delta={max_raw_metric_delta:.9g}; "
+            f"max restored metric delta={max_restored_metric_delta:.9g}; unchanged atol=1e-5, rtol=1e-8")
 
 
 CASES = [
