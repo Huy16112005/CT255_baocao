@@ -1,0 +1,2 @@
+model,run,seed,n_estimators,max_depth,learning_rate,subsample,n_jobs,objective,tree_method,train_rows,test_rows,eligible_train_rows,eligible_test_rows,n_features,fit_seconds,predict_seconds,MAE,RMSE,MAPE (%)
+XGBoost,1,1,500,8,0.1,0.8,2,reg:squarederror,hist,116179,29045,116151,29039,18,2.290673167037312,0.07233958400320262,275.9844586025474,377.58992268710017,0.8707703845422163

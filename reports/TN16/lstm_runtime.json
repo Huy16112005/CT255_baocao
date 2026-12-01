@@ -1,0 +1,5 @@
+{
+  "keras_backend": "tensorflow",
+  "OMP_NUM_THREADS": "2",
+  "KERAS_BACKEND": null
+}

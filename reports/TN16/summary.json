@@ -1,0 +1,60 @@
+{
+  "experiment": "TN16",
+  "status": "PASS",
+  "representative_models": 3,
+  "passed_models": 3,
+  "failed_models": 0,
+  "metric_checks": 9,
+  "passed_metric_checks": 9,
+  "test_rows": 29045,
+  "eligible_test_rows": 29039,
+  "fixed_tolerances": {
+    "SARIMA": {
+      "absolute": [
+        0.01,
+        0.01,
+        0.0001
+      ],
+      "relative": 0.0
+    },
+    "XGBoost": {
+      "absolute": [
+        0.01,
+        0.01,
+        0.0001
+      ],
+      "relative": 0.0
+    },
+    "LSTM": {
+      "absolute": [
+        0.01,
+        0.01,
+        0.0001
+      ],
+      "relative": 0.01
+    }
+  },
+  "models": [
+    {
+      "model": "SARIMA",
+      "seed": null,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "model": "XGBoost",
+      "seed": 1,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "model": "LSTM",
+      "seed": 1,
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "official_csv_unchanged": true,
+  "input_data_unchanged": true,
+  "scope": "Representative metric repeatability under current environment; not proof of all 61 runs or cross-platform bitwise determinism."
+}

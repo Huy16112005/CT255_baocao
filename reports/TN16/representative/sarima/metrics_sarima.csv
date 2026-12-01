@@ -1,0 +1,2 @@
+model,order,seasonal_order,trend,maxiter,enforce_stationarity,enforce_invertibility,train_rows,fit_hours,test_rows,eligible_train_rows,eligible_fit_rows,eligible_test_rows,fit_start,fit_end,test_start,test_end,converged,iterations,fit_seconds,predict_seconds,warnings,MAE,RMSE,MAPE (%)
+SARIMA,"(2,0,1)","(1,0,1,24)",c,200,False,False,116179,8760,29045,116151,8758,29039,2014-04-10 20:00:00,2015-04-10 19:00:00,2015-04-10 20:00:00,2018-08-03 00:00:00,True,65,31.721260750025976,1.8344377500470728,,248.41237339398518,336.2497918527352,0.8121589961360851

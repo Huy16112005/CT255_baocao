@@ -1,0 +1,33 @@
+{
+    "experiment": "TN08",
+    "run_id": "TN08_R01",
+    "status": "PASS",
+    "validated_runs": 61,
+    "test_rows": 29045,
+    "eligible_test_rows": 29039,
+    "excluded_test_rows": 6,
+    "test_start": "2015-04-10 20:00:00",
+    "test_end": "2018-08-03 00:00:00",
+    "loss": "absolute error averaged across seeds at each timestamp",
+    "difference": "loss_A - loss_B",
+    "alternative": "two-sided",
+    "reference_distribution": "asymptotic standard normal",
+    "alpha": 0.05,
+    "hac": "Newey-West Bartlett",
+    "main_hac_lag_hours": 168,
+    "sensitivity_lags_hours": [
+        24,
+        48,
+        168
+    ],
+    "hac_missing_handling": "Centered scores at excluded timestamps set to zero for hourly HAC cross-products; valid sample size used throughout.",
+    "multiple_testing": "Holm-Bonferroni separately for five tests at each lag",
+    "main_tests": 5,
+    "sensitivity_tests": 15,
+    "rejected_after_holm": 5,
+    "robust_decisions": 5,
+    "p_value_underflow_count": 5,
+    "p_value_note": "Zero floating-point p-values indicate underflow, not exact zero; log p-values retained.",
+    "retrained_models": 0,
+    "verified_results_source": "KT01_R03"
+}

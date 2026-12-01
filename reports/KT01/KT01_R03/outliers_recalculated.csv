@@ -1,0 +1,2 @@
+experiment,model,condition,metric,seed,value,lower_bound,upper_bound
+Weather,LSTM,Weather,RMSE,8,257.3384878246642,195.42655689000782,247.59035817670377

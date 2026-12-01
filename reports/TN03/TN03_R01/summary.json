@@ -1,0 +1,46 @@
+{
+    "experiment": "TN03",
+    "run_id": "TN03_R01",
+    "status": "PASS",
+    "baseline_methods": {
+        "Naive 1h": 1,
+        "Naive 24h": 24,
+        "Naive 168h": 168
+    },
+    "comparison_models": [
+        "SARIMA",
+        "XGBoost",
+        "LSTM"
+    ],
+    "baseline_runs": 3,
+    "existing_model_runs": 21,
+    "test_rows": 29045,
+    "eligible_test_rows": 29039,
+    "excluded_test_rows": 6,
+    "total_baseline_predictions": 87135,
+    "eligible_baseline_predictions": 87117,
+    "test_start": "2015-04-10 20:00:00",
+    "test_end": "2018-08-03 00:00:00",
+    "forecast_plot_start": "2018-07-27 01:00:00",
+    "forecast_plot_end": "2018-08-03 00:00:00",
+    "forecast_horizon_hours": 1,
+    "retrained_models": 0,
+    "verified_results_source": "KT01_R03",
+    "comparison_rule": "Mean of run-level metrics; no best-seed selection",
+    "main_baseline": "Naive 1h",
+    "historical_load_source": "Causally processed PJME load series",
+    "historical_source_quality": {
+        "Naive 1h": {
+            "flagged_source_rows": 6,
+            "flagged_source_rows_on_eligible_targets": 6
+        },
+        "Naive 24h": {
+            "flagged_source_rows": 6,
+            "flagged_source_rows_on_eligible_targets": 6
+        },
+        "Naive 168h": {
+            "flagged_source_rows": 6,
+            "flagged_source_rows_on_eligible_targets": 6
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "stored_upper_bound": 244.2194932320711,
+    "recalculated_upper_bound": 244.21950630863145,
+    "absolute_difference": 1.3076560350100408e-05,
+    "maximum_input_error": 6.001756815976478e-06,
+    "propagated_error_limit": 2.400702726390591e-05,
+    "outlier_classification_unchanged": true,
+    "status": "PASS"
+}

@@ -1,0 +1,10 @@
+model,seed,metric,original,reproduced,absolute_difference,relative_difference_percent,allowed_difference,status,prediction_mae_difference_MW,prediction_max_difference_MW,predictions_exact_equal,log
+SARIMA,NA,MAE,248.41237339398518,248.41237339398518,0.0,0.0,0.01,PASS,0.0,0.0,True,reports/TN16/representative/sarima/run.log
+SARIMA,NA,RMSE,336.2497918527352,336.2497918527352,0.0,0.0,0.01,PASS,0.0,0.0,True,reports/TN16/representative/sarima/run.log
+SARIMA,NA,MAPE (%),0.8121589961360851,0.8121589961360851,0.0,0.0,0.0001,PASS,0.0,0.0,True,reports/TN16/representative/sarima/run.log
+XGBoost,1,MAE,275.9844586025474,275.9844586025474,0.0,0.0,0.01,PASS,0.0,0.0,True,reports/TN16/representative/xgboost/run.log
+XGBoost,1,RMSE,377.58992268710017,377.58992268710017,0.0,0.0,0.01,PASS,0.0,0.0,True,reports/TN16/representative/xgboost/run.log
+XGBoost,1,MAPE (%),0.8707703845422163,0.8707703845422163,0.0,0.0,0.0001,PASS,0.0,0.0,True,reports/TN16/representative/xgboost/run.log
+LSTM,1,MAE,168.66734546375133,168.66734546375133,0.0,0.0,1.6866734546375133,PASS,0.0,0.0,True,reports/TN16/representative/lstm/run.log
+LSTM,1,RMSE,227.97532903077482,227.97532903077482,0.0,0.0,2.2797532903077484,PASS,0.0,0.0,True,reports/TN16/representative/lstm/run.log
+LSTM,1,MAPE (%),0.5435592770314853,0.5435592770314853,0.0,0.0,0.005435592770314853,PASS,0.0,0.0,True,reports/TN16/representative/lstm/run.log

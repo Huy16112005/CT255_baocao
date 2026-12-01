@@ -1,0 +1,14 @@
+{
+  "experiment": "TN15A",
+  "status": "PASS",
+  "total_cases": 14,
+  "passed": 14,
+  "failed": 0,
+  "retrained_models": 0,
+  "failed_cases": [],
+  "limitations": [
+    "Weather causality assumes UTC-5/-4; exact DST and real-time availability unresolved.",
+    "Saved predictions and current code blocks verified; historical training execution not reconstructed.",
+    "Reproduction of representative trained models is handled separately in TN16."
+  ]
+}

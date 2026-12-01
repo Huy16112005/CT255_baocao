@@ -1,0 +1,12 @@
+{
+    "total_runs": 61,
+    "test_rows_per_run": 29045,
+    "eligible_test_rows": 29039,
+    "total_predictions": 1771745,
+    "total_evaluated_predictions": 1771379,
+    "metric_checks": 183,
+    "passed": 183,
+    "failed": 0,
+    "retrained_models": 0,
+    "status": "PASS"
+}

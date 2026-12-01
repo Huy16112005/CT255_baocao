@@ -1,0 +1,15 @@
+test_id,name,input,expected,evidence
+TC01,Read input data,Official base/weather CSV,"Correct dimensions, finite hourly data",data/processed/pjme_features*.csv
+TC02,Duplicate timestamps,Raw load and metadata,4 duplicate extras resolved; no processed duplicate,data/raw/PJME_hourly.csv; imputation_metadata.csv
+TC03,Missing data,Raw load and metadata,30 missing hours filled from past; excluded targets,data/raw/PJME_hourly.csv; imputation_metadata.csv
+TC04,Data split,Base/weather and eligibility metadata,Chronological split and expected counts,_tuning_shared.py; data/processed
+TC05,Lag features,Raw reconstructed load,"Lag 1,24,168 equal past values",pjme_features.csv
+TC06,Leakage checks,Load and weather provenance,Past-only features under stated timezone assumptions,weather_metadata.csv; weather_audit/TN02_WEATHER_R01
+TC07,Scaling,Current LSTM scaler blocks and datasets,Fit Train only; transform Validation/Test,20_test_lstm_tuned.py; 23_test_weather_lstm.py
+TC08,Seeds,Official and TN09 metric files,Complete unique seeds; SARIMA once,reports/test_tuned; reports/test_weather; reports/TN09
+TC09,Forecast alignment,Official prediction CSV files,Same hourly targets and mask,reports/test_tuned; reports/test_weather
+TC10,MAE RMSE MAPE,Synthetic example and official predictions,Correct independent metrics within tolerance,_tuning_shared.py; official metrics CSV
+TC11,Diebold-Mariano,Synthetic example and official loss series,15 DM statistics/log p-values match independent HAC,33_dm_holm_test.py; reports/TN08
+TC12,Holm-Bonferroni,Known p-values and stored log p-values,Reference Holm results and rejection decisions,33_dm_holm_test.py; sensitivity_results.csv
+TC13,Naive baseline,Official load and TN03 forecasts,Correct lag and scores for 3 baselines,reports/TN03/TN03_R01
+TC14,Inherited method,"TN09 definitions, predictions and metrics","Causal features, matched scores and locked decision",reports/TN09/TN09_R01; 34_literature_experiment.py

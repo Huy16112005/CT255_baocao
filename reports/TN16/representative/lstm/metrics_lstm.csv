@@ -1,0 +1,2 @@
+model,run,seed,lookback,units,dense_units,learning_rate,batch_size,dropout,max_epochs,patience,train_rows,val_rows,test_rows,eligible_train_rows,eligible_test_rows,eligible_val_rows,train_windows,n_features,epochs_run,best_epoch,best_val_loss,fit_seconds,predict_seconds,MAE,RMSE,MAPE (%)
+LSTM,1,1,24,16,8,0.001,64,0.0,15,3,104562,11617,29045,104537,29039,11614,104514,18,15,15,0.001283698482438922,48.513531667005736,0.4804005410405807,168.66734546375133,227.97532903077482,0.5435592770314853

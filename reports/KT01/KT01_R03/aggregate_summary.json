@@ -1,0 +1,8 @@
+{
+    "total_aggregate_checks": 324,
+    "passed": 323,
+    "failed": 1,
+    "outlier_count": 1,
+    "retrained_models": 0,
+    "status": "FAIL"
+}

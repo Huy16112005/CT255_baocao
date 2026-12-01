@@ -1,0 +1,109 @@
+{
+  "python_version": "3.13.0",
+  "python_executable": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+  "os": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "processor": "arm",
+  "logical_cpu_count": 8,
+  "packages": {
+    "numpy": "2.1.2",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "xgboost": "3.4.1",
+    "keras": "3.15.1",
+    "tensorflow": "2.21.0",
+    "tensorflow-macos": null,
+    "torch": null,
+    "matplotlib": "3.11.2",
+    "optuna": "5.1.0"
+  },
+  "git_commit": "8cdd5defa8ad7417a1ac3eb85a73dd3bce458050",
+  "git_branch": "tn02-official-test",
+  "git_status_tracked": "M reports/descriptive_statistics/boxplot_tuned.png\n M reports/descriptive_statistics/boxplot_weather.png\n M reports/descriptive_statistics/cv_comparison.png\n M reports/descriptive_statistics/descriptive_statistics_tuned.csv\n M reports/descriptive_statistics/descriptive_statistics_weather.csv\n M reports/descriptive_statistics/metrics_runs_tuned.png\n M reports/descriptive_statistics/metrics_runs_weather.png\n M reports/descriptive_statistics/metrics_tuned_runs.csv\n M reports/descriptive_statistics/metrics_weather_runs.csv\n M reports/descriptive_statistics/outlier_details.csv\n M reports/descriptive_statistics/stability_comparison.csv\n M reports/test_tuned/comparison/accuracy_comparison.csv\n M reports/test_tuned/comparison/accuracy_comparison.png\n M reports/test_tuned/comparison/boxplot_comparison.png\n M reports/test_tuned/comparison/error_distribution_comparison.png\n M reports/test_tuned/comparison/forecast_comparison_7days.png\n M reports/test_tuned/comparison/lstm_improvement.csv\n M reports/test_tuned/comparison/metrics_all_models.csv\n M reports/test_tuned/comparison/runtime_comparison.csv\n M reports/test_tuned/comparison/runtime_comparison.png\n M reports/test_tuned/comparison/stability_comparison.csv\n M reports/test_tuned/comparison/summary_all_models.csv\n M reports/test_tuned/lstm/actual_vs_predicted_7days.png\n M reports/test_tuned/lstm/boxplot_metrics.png\n M reports/test_tuned/lstm/error_distribution.png\n M reports/test_tuned/lstm/history_lstm_seed_1.csv\n M reports/test_tuned/lstm/history_lstm_seed_10.csv\n M reports/test_tuned/lstm/history_lstm_seed_2.csv\n M reports/test_tuned/lstm/history_lstm_seed_3.csv\n M reports/test_tuned/lstm/history_lstm_seed_4.csv\n M reports/test_tuned/lstm/history_lstm_seed_5.csv\n M reports/test_tuned/lstm/history_lstm_seed_6.csv\n M reports/test_tuned/lstm/history_lstm_seed_7.csv\n M reports/test_tuned/lstm/history_lstm_seed_8.csv\n M reports/test_tuned/lstm/history_lstm_seed_9.csv\n M reports/test_tuned/lstm/learning_curve.png\n M reports/test_tuned/lstm/metrics_10_runs.png\n M reports/test_tuned/lstm/metrics_lstm.csv\n M reports/test_tuned/lstm/summary_lstm.csv\n M reports/test_tuned/sarima/actual_vs_predicted_7days.png\n M reports/test_tuned/sarima/error_distribution.png\n M reports/test_tuned/sarima/metrics_sarima.csv\n M reports/test_tuned/sarima/model_summary.txt\n M reports/test_tuned/sarima/pred_sarima.csv\n M reports/test_tuned/xgboost/actual_vs_predicted_7days.png\n M reports/test_tuned/xgboost/boxplot_metrics.png\n M reports/test_tuned/xgboost/error_distribution.png\n M reports/test_tuned/xgboost/metrics_10_runs.png\n M reports/test_tuned/xgboost/metrics_xgboost.csv\n M reports/test_tuned/xgboost/summary_xgboost.csv\n M reports/test_weather/comparison/accuracy_weather_comparison.csv\n M reports/test_weather/comparison/accuracy_weather_comparison.png\n M reports/test_weather/comparison/improved_runs_weather_comparison.png\n M reports/test_weather/comparison/improvement_weather_comparison.csv\n M reports/test_weather/comparison/improvement_weather_comparison.png\n M reports/test_weather/comparison/metrics_all_weather_models.csv\n M reports/test_weather/comparison/paired_weather_comparison.csv\n M reports/test_weather/comparison/runtime_weather_change.csv\n M reports/test_weather/comparison/runtime_weather_comparison.csv\n M reports/test_weather/comparison/runtime_weather_comparison.png\n M reports/test_weather/lstm/accuracy_lstm_weather.png\n M reports/test_weather/lstm/boxplot_lstm_weather.png\n M reports/test_weather/lstm/forecast_lstm_weather_7days.png\n M reports/test_weather/lstm/histories/history_base_seed_1.csv\n M reports/test_weather/lstm/histories/history_base_seed_10.csv\n M reports/test_weather/lstm/histories/history_base_seed_2.csv\n M reports/test_weather/lstm/histories/history_base_seed_3.csv\n M reports/test_weather/lstm/histories/history_base_seed_4.csv\n M reports/test_weather/lstm/histories/history_base_seed_5.csv\n M reports/test_weather/lstm/histories/history_base_seed_6.csv\n M reports/test_weather/lstm/histories/history_base_seed_7.csv\n M reports/test_weather/lstm/histories/history_base_seed_8.csv\n M reports/test_weather/lstm/histories/history_base_seed_9.csv\n M reports/test_weather/lstm/histories/history_weather_seed_1.csv\n M reports/test_weather/lstm/histories/history_weather_seed_10.csv\n M reports/test_weather/lstm/histories/history_weather_seed_2.csv\n M reports/test_weather/lstm/histories/history_weather_seed_3.csv\n M reports/test_weather/lstm/histories/history_weather_seed_4.csv\n M reports/test_weather/lstm/histories/history_weather_seed_5.csv\n M reports/test_weather/lstm/histories/history_weather_seed_6.csv\n M reports/test_weather/lstm/histories/history_weather_seed_7.csv\n M reports/test_weather/lstm/histories/history_weather_seed_8.csv\n M reports/test_weather/lstm/histories/history_weather_seed_9.csv\n M reports/test_weather/lstm/improvement_lstm_weather.csv\n M reports/test_weather/lstm/learning_curve_lstm_weather.png\n M reports/test_weather/lstm/metrics_10_runs_lstm_weather.png\n M reports/test_weather/lstm/metrics_lstm_weather.csv\n M reports/test_weather/lstm/model_summary_base.txt\n M reports/test_weather/lstm/model_summary_weather.txt\n M reports/test_weather/lstm/paired_lstm_weather.csv\n M reports/test_weather/lstm/summary_lstm_weather.csv\n M reports/test_weather/xgboost/accuracy_xgboost_weather.png\n M reports/test_weather/xgboost/boxplot_xgboost_weather.png\n M reports/test_weather/xgboost/forecast_xgboost_weather_7days.png\n M reports/test_weather/xgboost/improvement_xgboost_weather.csv\n M reports/test_weather/xgboost/metrics_10_runs_xgboost_weather.png\n M reports/test_weather/xgboost/metrics_xgboost_weather.csv\n M reports/test_weather/xgboost/paired_xgboost_weather.csv\n M reports/test_weather/xgboost/summary_xgboost_weather.csv",
+  "environment_variables": {
+    "KERAS_BACKEND": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "PYTHONHASHSEED": null
+  },
+  "data": {
+    "data/raw/PJME_hourly.csv": {
+      "sha256": "4eb2b16d42bf07ec41ab55cb842191594cb69452725a6d3c0991658a628fde84",
+      "bytes": 4070265
+    },
+    "data/raw/pjme_weather_hourly.csv": {
+      "sha256": "6abf47707aaff6fc7e38af093da5de0a05dcd5538c0b520cd16d977ece0d8345",
+      "bytes": 7699708
+    },
+    "data/processed/pjme_features.csv": {
+      "sha256": "a2390e6670390166b5659c6787ac6514f377874a264403349b7ed70dcd5eaec2",
+      "bytes": 34854286
+    },
+    "data/processed/pjme_features_weather.csv": {
+      "sha256": "a15792616bdae0a7fbb6384c56551396e19122393b675509d114acb614fd6c07",
+      "bytes": 38693176
+    },
+    "data/processed/imputation_metadata.csv": {
+      "sha256": "6aab6af6dd85f080dc95d7bb069deeb4fc28953a22ccd69b18551abccc14a401",
+      "bytes": 9846324
+    },
+    "data/processed/weather_metadata.csv": {
+      "sha256": "4efa96f36e503ed93e0e55c4bc21296e842503baffb52c54049a7362b0732564",
+      "bytes": 9003891
+    },
+    "data/raw/weather_audit/TN02_WEATHER_R01/weather_mean_before_imputation.csv": {
+      "sha256": "d8bcae5984a04c897bc7cd57378eda5c475e0c6303ae40f1175aa9214e55afa1",
+      "bytes": 7554299
+    }
+  },
+  "source_sha256": {
+    "src/00_create_features.py": "88743b9735c306c5498800b3a9a7bc0c3265946f7ba73f991decfc651c94934b",
+    "src/01_train_xgboost.py": "a9dd4a86f9927b1cb199552c8e29625a7845d1881b40f2835d4eef7ffe1cfcd1",
+    "src/02_compare_models.py": "907aa57f42e63decb3a8a2002f5fae7da7a7f3f8068ebeec2d65862480c9e79c",
+    "src/03_train_lstm.py": "7c4424edb3909c81abc41b7d5341c023f125a0ba26b135ccc93cc91bf47acce9",
+    "src/04_train_sarima.py": "cf20a28188faf4bc287267e64e52bfefab1ade6f16fbe10bc91e626b02409ed0",
+    "src/05_xgboost_dayahead.py": "17181f79d1df780819642900bab00080d9f060ae947c72daa749d43c6ba583b5",
+    "src/06_summary.py": "362c75b0cae0cfe57d188c9e1a0ff10de4948a76f99fb0b71d0760540b40c3eb",
+    "src/07_add_weather.py": "07a1334b8055b491a499207500f9485b8c4bd8eb6f56f2075eed0625438b0d6d",
+    "src/08_compare_weather_xgboost.py": "1d6547c3cd51782d58f725eec14f87efcd36304a0181b646a605ba7b18bcccfa",
+    "src/09_compare_lstm_weather.py": "185237d50ac8e947c9545cd898f1761753eb3f34e16ad9dda78c6bc074885616",
+    "src/10_gridsearch_sarima.py": "3b765aaeb31c38b557cf6f02caf02067b175eef23380d7c8665d3a6d9e29b5b7",
+    "src/11_optuna_xgboost.py": "e74603509381384c6b97e6755164e162935dff35ade0b34d884d15d2f66dd0f7",
+    "src/12_optuna_lstm.py": "7c4af368cd3244a622e6e76227d1a28fe5660b96d00841260a448cf43337e182",
+    "src/15_sarima_mac_dinh.py": "83f40f36d3fc4bb053d694a98a15bc60f4ed07bf242906ef09b164f402680857",
+    "src/16_xgboost_mac_dinh.py": "06db6c37aede47099c35eafc77616a710f9b75c0156aebcbdc3921895a5d46eb",
+    "src/17_lstm_mac_dinh.py": "7cb18e570e35e6efab831967de8128a1ce37d025d5315ab6d995589bda99971b",
+    "src/18_test_sarima_tuned.py": "eece8d3fb9c0cb80074623bd2c9c05071022247500101259ceb7c4e94c73db26",
+    "src/19_test_xgboost_tuned.py": "a86573f7763d572ce1c2cf0fa9d6a2a9e8f3b9031b09693854b924903bb260a2",
+    "src/20_test_lstm_tuned.py": "aff039808b863079bf74549df090783cf800dd8e695e4c36094d9cd799b9bf64",
+    "src/21_summary_test_tuned.py": "929c99dd0d0c14251fd5aaa5b4616beb09b1b60530a04e04a6e6b81ea9b74cc2",
+    "src/22_combined_charts.py": "93db19421b1ed7c4b3971944c4ef0500a218a0bea4e2eec1fded7c3358cf547a",
+    "src/22_test_weather_xgboost.py": "b2a814bb410c521b2d1c5749d48a778b1564f714111d3c1014c57edc0c3d0218",
+    "src/23_test_weather_lstm.py": "100abe56e222cdb7c2aeab53fa43946ec9b6f0224b2b495d9d6a2acc5ac490f2",
+    "src/24_summary_weather.py": "7ecf944d741bec4ce03003e647667bc3b507726468a19b3bb52da5c01deb62c4",
+    "src/25_descriptive_statistics.py": "9058ad11cb01a564aa72b61a98b7d691cd30225dcb132e6dbace81128dcf1209",
+    "src/26_audit_data.py": "6e7095860ad28aa118e356a5bca9f84ed9f2eb41fff8c9bc5e4495eaa0498349",
+    "src/27_audit_leakage.py": "9b6ede165b04c79a3fe45d53e35f7ccb7f825fc561274c1ca32626a2dd1b5070",
+    "src/28_verify_existing_results.py": "29a65307b5a69afe3b1da15e64b6b4b8a45fe5bfe3821ab23da124162052586c",
+    "src/29_create_leakage_free_features.py": "9b9e40b369a6067f4a55bc2491657d144dcbf043a338bb19c0e0a3a074fc6a40",
+    "src/30_audit_weather_timezone.py": "cf7914d348808f6188e7290a19e0be0d3af8560ee5f401359eba17a89a92909d",
+    "src/31_verify_official_data.py": "0e198f1f7bff7e202fcc595d21e8d5e7924e1c1f6c2df18d6c41d981faeba382",
+    "src/32_naive_baselines.py": "3eefdbfd1ecd517115c53a5f7e881c8005ce8c6e5edefc214aa56245ea97e7f5",
+    "src/33_dm_holm_test.py": "45c0cc64d8454c19917c30d29eae1a810a8e14d2cd0620f555914792881162dd",
+    "src/34_literature_experiment.py": "b821b9cdb8f428247cba28d12d9553e68300c62d6b6afb8726aaccaa82a5a486",
+    "src/35_literature_supplementary_test.py": "5f92fcda56eaa59be374bd3971a78ef715622a4765f2daeacb6defbb0c748e84",
+    "src/36_test_cases.py": "49658e73aaf63ed421e3f6560c78185b972efdf5fabe9a6e2111b3070059caa5",
+    "src/37_reproducibility.py": "4a5153f87282c7684ee9fcbb9d9c2a34f87032a84712b04b83a24578dde2fcc9",
+    "src/_tuning_shared.py": "809b2b023d04bf831ed8b80e809aad4b777366ce649bf8844b5112de218ca485",
+    "src/utils.py": "84d2a6eccba4c0099ac066513bfe987908739057ae04f954e51af892520c7a47"
+  },
+  "note": "Current environment and data fingerprint at TN16; not a retrospective guarantee of the original environment.",
+  "lstm_runtime": {
+    "keras_backend": "tensorflow",
+    "OMP_NUM_THREADS": "2",
+    "KERAS_BACKEND": null
+  }
+}
